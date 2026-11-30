@@ -12,51 +12,51 @@ header:
 gallery:
   - url: /assets/images/napoli1.jpeg
     image_path: /assets/images/napoli1.jpeg
-    alt: "placeholder image 1"
-    title: "Image 1 title caption"
+    alt: "The Gulf of Naples with Mount Vesuvius"
+    title: "The Gulf of Naples with Mount Vesuvius"
   - url: /assets/images/napoli2.jpeg
     image_path: /assets/images/napoli2.jpeg
-    alt: "placeholder image 2"
-    title: "Image 2 title caption"
+    alt: "The Sorrento coast at sunset"
+    title: "The Sorrento coast at sunset"
   - url: /assets/images/napoli5.jpeg
     image_path: /assets/images/napoli5.jpeg
-    alt: "placeholder image 4"
-    title: "Image 1 title caption"
+    alt: "View over Naples towards Mount Vesuvius"
+    title: "View over Naples towards Mount Vesuvius"
 
 gallery2:
   - url: /assets/images/lights.jpeg
     image_path: /assets/images/lights.jpeg
-    alt: "placeholder image 5"
-    title: "lights"
+    alt: "Evening lights in the Spanish Quarter"
+    title: "Evening lights in the Spanish Quarter"
 
  
 gallery3:
   - url: /assets/images/castle.jpeg
     image_path: /assets/images/castle.jpeg
-    alt: "placeholder image 5"
-    title: "castle"
+    alt: "Castel Nuovo (Maschio Angioino)"
+    title: "Castel Nuovo (Maschio Angioino)"
   - url: /assets/images/duomonight.jpeg
     image_path: /assets/images/duomonight.jpeg
-    alt: "placeholder image 5"
-    title: "duomonight"
+    alt: "Piazza del Plebiscito at dusk"
+    title: "Piazza del Plebiscito at dusk"
   - url: /assets/images/square.jpeg
     image_path: /assets/images/square.jpeg
-    alt: "placeholder image 5"
-    title: "square"
+    alt: "Piazza del Plebiscito and the Royal Palace"
+    title: "Piazza del Plebiscito and the Royal Palace"
 
 gallery4:
   - url: /assets/images/duomo.jpeg
     image_path: /assets/images/duomo.jpeg
-    alt: "placeholder image 5"
-    title: "duomo"
+    alt: "Basilica of San Francesco di Paola"
+    title: "Basilica of San Francesco di Paola"
   - url: /assets/images/maradona.jpeg
     image_path: /assets/images/maradona.jpeg
-    alt: "placeholder image 5"
-    title: "maradona"
+    alt: "The Maradona mural in the Spanish Quarter"
+    title: "The Maradona mural in the Spanish Quarter"
   - url: /assets/images/galeria.jpeg
     image_path: /assets/images/galeria.jpeg
-    alt: "placeholder image 5"
-    title: "galleria"       
+    alt: "Galleria Umberto I"
+    title: "Galleria Umberto I"
 ---
 
 <style>

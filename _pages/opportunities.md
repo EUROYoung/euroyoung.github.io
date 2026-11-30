@@ -1,15 +1,30 @@
 ---
 title: "Opportunities"
+excerpt: "Positions, PhD schools, summer schools and events for early-stage researchers in Operational Research, shared by EUROYoung."
 permalink: /opportunities/
 author_profile: true
-toc: true
+toc: false
 layout: single
 classes: wide
 ---
 
-## Workshops, Summer Schools & Events
+<!-- New opportunities go above the archive, newest first. Expired ones can be moved into the archive below. -->
 
-### PhD Summer Academy at Zaragoza Logistics Center (Spain), June 1-11
+EUROYoung shares positions, schools and events for early-stage researchers in Operational Research:
+PhD and postdoc positions, tenure-track and industry jobs, summer schools and courses.
+
+<div class="notice--info" markdown="1">
+**There are no open calls at the moment.** Do you have a position, a school or an event for young OR researchers?
+Send it to [euroyoung@euro-online.org](mailto:euroyoung@euro-online.org) and we will share it here and with our members.
+</div>
+
+<details class="ey-archive" markdown="1">
+<summary>Past opportunities (2026)</summary>
+
+
+### Workshops, Summer Schools & Events
+
+#### PhD Summer Academy at Zaragoza Logistics Center (Spain), June 1-11
 
 
 📍Zaragoza Logistics Center (ZLC), a higher-education institution affiliated with the Massachusetts Institute of Technology (MIT) and the University of Zaragoza (Spain) is organizing an intensive two-week program designed for PhD students and young researchers in Logistics, Supply Chain Management, Operations Research, Industrial Engineering, Management Science, AI, Statistics, and Data-driven Decision Making.
@@ -28,7 +43,7 @@ Participants will delve into cutting-edge topics presented by leading experts:
 Details about the program and the application process are available [HERE](https://www.zlc.edu.es/education/phd-summer-academy/).
 
 
-### NATCOR Course on Convex Optimization --- NATCOR Course on Optimization Under Uncertainty, Edinburgh UK.
+#### NATCOR Course on Convex Optimization --- NATCOR Course on Optimization Under Uncertainty, Edinburgh UK.
 
 📍 Two courses will take place in Edinburgh:
 
@@ -56,11 +71,11 @@ Teaching teams are:
 - Francesca Maggioni (University of Bergamo, Italy).
 
 Note that, very conveniently, the courses are back-to-back, and the Convex Optimization course follows the SIAM Conference on Optimization, also held in Edinburgh from June 2 to June 5.
-More details on the courses and registration, including the course schedule and topics covered, can be found [in the following 🔗](https://urldefense.com/v3/__https://www.natcor.ac.uk/courses/__;!!D9dNQwwGXtA!W6NPbVM29BzeesuIvytCuyJLevvHFCmfCYhuf8Nb6zQ_nqimWH8Uh35B-LhxuK3bFjsPStidOw6hMvOop5d8rGqA3g$).
+More details on the courses and registration, including the course schedule and topics covered, can be found [in the following 🔗](https://www.natcor.ac.uk/courses/).
 
 Since **capacity is limited**, early registration is strongly encouraged.
 
-### PhD School on Robust Optimization (ROSCHOOL26)
+#### PhD School on Robust Optimization (ROSCHOOL26)
 
 The second call is now open for the **PhD School on Robust Optimization**, taking place at IGESA in Porquerolles, France, from **September 7–11, 2026**.
 
@@ -76,7 +91,7 @@ The school will cover:
 
 **Cost:** Approximately **€800** (4 nights, Monday–Friday, all inclusive).
 
-#### How to Apply
+##### How to Apply
 
 Send your CV to **poss@lirmm.fr**  
 Subject line: *Application to ROSCHOOL26*  
@@ -89,15 +104,10 @@ Your CV should include:
 
 ---
 
-## M.Sc. Positions
 
-More information coming soon.
+### Ph.D. Positions
 
----
-
-## Ph.D. Positions
-
-### 📢 Amsterdam Business School – University of Amsterdam
+#### 📢 Amsterdam Business School – University of Amsterdam
 
 The Amsterdam Business School is seeking a highly motivated PhD candidate in Operations Research to develop innovative optimization methods for improving tax systems in the Netherlands and internationally.
 
@@ -118,14 +128,14 @@ Dick den Hertog – D.denHertog@uva.nl
 ---
 
 
-## Postdoctoral Positions
+### Postdoctoral Positions
 
-### 📢 1-Year Position, Universitat Pompeu Fabra (UPF), Barcelona, Spain
+#### 📢 1-Year Position, Universitat Pompeu Fabra (UPF), Barcelona, Spain
 
 🔗 Full details [here](https://santini.in/academic/postdoc-position)  
 🔗 Application form: [here](https://forms.gle/2Y5XWquvHmKz52Bj9)  
 
-#### Project Overview
+##### Project Overview
 
 The position is funded by the research project:
 
@@ -146,7 +156,7 @@ Principal Investigator: **Alberto Santini**, Associate Professor of Operational 
 
 ---
 
-#### Requirements
+##### Requirements
 
 Applicants should hold a PhD in:
 
@@ -167,7 +177,7 @@ Strong candidates will have expertise in at least one of:
 
 ---
 
-#### What We Offer
+##### What We Offer
 
 - 12-month research contract  
 - Minimum salary: approximately €31,200 per year  
@@ -178,7 +188,7 @@ Strong candidates will have expertise in at least one of:
 
 ---
 
-#### Timeline
+##### Timeline
 
 - Application deadline: **March 27**  
 - Applications reviewed on a rolling basis  
@@ -192,13 +202,11 @@ Please include:
 
 ---
 
-## Tenure-Track Positions
+### Tenure-Track Positions
 
-### Position in Operations Research and AI at TU Munich
+#### Position in Operations Research and AI at TU Munich
 🔗 Full details [here](/assets/temporaryfiles/ORAI_TT.pdf).  
 
 ---
 
-## Industry Positions
-
-More information coming soon.
+</details>

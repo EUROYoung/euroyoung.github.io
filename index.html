@@ -1,338 +1,147 @@
 ---
 layout: home
 author_profile: true
-title: Welcome!
+title: "The EURO Forum for early-stage OR researchers"
+excerpt: "EUROYoung is the EURO Forum for early-stage researchers in Operational Research: workshops, PhD schools, career opportunities and a European network."
 classes: wide
-
-header:
-  image: /assets/images/EUROYoung.png
 ---
 
-<style>
-  /* ===== PHOTO GALLERIES ===== */
-  .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
+<!-- Look and building blocks (.ey-*) are in _sass/euroyoung.scss -->
 
-.gallery a {
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.gallery a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(0,0,0,0.15);
-}
-
-.gallery img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
-}
-
-  .gallery-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  margin-top: 1rem;
-  color: #1f3c88;
-}
-
-/* Preview spacing */
-.gallery-preview {
-  margin-top: 1rem;
-}
-
-/* Expandable section */
-.gallery-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  margin: 0.8rem 0 1rem 0;
-  color: #1f3c88;
-}
-
-.gallery-details[open] summary {
-  margin-bottom: 1rem;
-}
-
-
-/* ===== HERO CTA ===== */
-.hero-cta {
-  background: linear-gradient(135deg, #1f3c88, #3f72af);
-  color: white;
-  padding: 4rem 2rem;
-  border-radius: 20px;
-  text-align: center;
-  margin: 2rem 0 4rem 0;
-}
-
-.hero-cta h1 {
-  font-size: 2.6rem;
-  margin-bottom: 1rem;
-}
-
-.hero-cta p {
-  font-size: 1.1rem;
-  max-width: 700px;
-  margin: 0 auto 2rem auto;
-  opacity: 0.95;
-}
-
-.hero-cta a.cta-button {
-  display: inline-block;
-  background: #ffffff;
-  color: #1f3c88;
-  padding: 0.9rem 2rem;
-  border-radius: 999px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hero-cta a.cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-/* ===== SECTIONS ===== */
-.section {
-  margin-bottom: 4rem;
-}
-
-.section h2 {
-  font-size: 1.9rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #eee;
-  padding-bottom: 0.4rem;
-}
-
-.section p {
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-/* ===== OBJECTIVES ===== */
-.objectives-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.objectives-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.2rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.objectives-icon {
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-/* ===== STATS ===== */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.stat-card {
-  text-align: center;
-  background: #f9fafc;
-  padding: 2rem 1.5rem;
-  border-radius: 18px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-}
-
-.stat-number {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #1f3c88;
-}
-
-.stat-label {
-  font-size: 0.9rem;
-  color: #555;
-  margin-top: 0.4rem;
-}
-
-/* ===== HIGHLIGHT BOX ===== */
-.highlight-box {
-  background: #f9fafc;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-}
-</style>
-
-<!-- ===== HERO / MEMBERSHIP CTA ===== -->
-<div class="hero-cta">
-  <h1>Become a member now!</h1>
+<section class="ey-hero">
+  <p class="ey-hero__kicker">A Forum of EURO</p>
+  <h1>Where early-stage OR researchers meet, learn and grow</h1>
   <p>
-    Join EUROYoung and connect with young Operational Researchers across Europe
-    through training, networking, and collaborative initiatives.
+    EUROYoung brings together PhD students, postdocs and young practitioners in Operational Research
+    across Europe. We organise workshops and PhD schools, share career opportunities and connect
+    young researchers with each other and with senior leaders in the field.
   </p>
-  <a
-    class="cta-button"
-    href="https://docs.google.com/forms/d/e/1FAIpQLSdfX8dBw0CrVnZg8kyRvNMzjN0hYId4LpmzkQluK_OkCWvm4g/viewform?pli=1"
-    target="_blank"
-    rel="noopener"
-  >
-    Join EUROYoung →
-  </a>
+  <div class="ey-actions">
+    <a class="ey-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdfX8dBw0CrVnZg8kyRvNMzjN0hYId4LpmzkQluK_OkCWvm4g/viewform" target="_blank" rel="noopener">Join EUROYoung &rarr;</a>
+    <a class="ey-btn ey-btn--ghost" href="/pastworkshops/">Our workshops</a>
+  </div>
+</section>
+
+<div class="ey-next">
+  <div class="ey-next__date"><small>Autumn</small>2027</div>
+  <div>
+    <h3>7th EUROYoung Workshop &middot; Munich, Germany</h3>
+    <p>Dates, speakers and the call for abstracts are coming soon. Join the forum to receive them first.</p>
+  </div>
+  <a class="ey-btn ey-btn--blue" href="https://docs.google.com/forms/d/e/1FAIpQLSdfX8dBw0CrVnZg8kyRvNMzjN0hYId4LpmzkQluK_OkCWvm4g/viewform" target="_blank" rel="noopener">Get the news</a>
 </div>
 
-<!-- ===== WHO WE ARE ===== -->
-<section class="section">
+<section class="ey-section">
   <h2>Who we are</h2>
-  <p>
-    EUROYoung is a Forum of
-    <a href="https://www.euro-online.org/">EURO</a>,
-    the European Association of Operational Research Societies.
-    We provide training, dissemination, and networking opportunities to
-    young Operational Researchers.
+  <p class="ey-lead">
+    EUROYoung is a Forum of <a href="https://www.euro-online.org/">EURO</a>, the Association of European
+    Operational Research Societies. Membership is free and open to members of EURO national societies
+    who are young researchers or &ldquo;young to OR&rdquo;.
+  </p>
+  <div class="ey-grid">
+    <div class="ey-card">
+      <span class="ey-card__icon"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+      <h3>Collaboration</h3>
+      <p>Fostering collaboration among students and early-career researchers in OR.</p>
+    </div>
+    <div class="ey-card">
+      <span class="ey-card__icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+      <h3>Training</h3>
+      <p>Giving young OR scholars and practitioners the tools to advance their careers.</p>
+    </div>
+    <div class="ey-card">
+      <span class="ey-card__icon"><i class="fas fa-globe-europe" aria-hidden="true"></i></span>
+      <h3>Networks</h3>
+      <p>Building networks among young researchers and with senior leaders in OR.</p>
+    </div>
+    <div class="ey-card">
+      <span class="ey-card__icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+      <h3>Careers</h3>
+      <p>Connecting demand and offer in the OR job market, in academia and industry.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ey-section">
+  <h2>EUROYoung at a glance</h2>
+  <div class="ey-stats">
+    <div class="ey-stat"><div class="ey-stat__number">90+</div><div class="ey-stat__label">Members</div></div>
+    <div class="ey-stat"><div class="ey-stat__number">15+</div><div class="ey-stat__label">Countries</div></div>
+    <div class="ey-stat"><div class="ey-stat__number">6</div><div class="ey-stat__label">Workshops &amp; schools</div></div>
+    <div class="ey-stat"><div class="ey-stat__number">7+</div><div class="ey-stat__label">Years of activity</div></div>
+  </div>
+  <p class="ey-muted" style="margin-top:1.2em">
+    We endorse the <a href="https://www.euro-online.org/web/pages/1654/wisdom/">EURO WISDOM Forum</a>
+    objectives to support, empower and encourage the participation of all genders in OR.
   </p>
 </section>
 
-<!-- ===== OBJECTIVES ===== -->
-<section class="section">
-  <h2>Objectives</h2>
-  <ul class="objectives-list">
-    <li>
-      <span class="objectives-icon">🤝</span>
-      <span>Fostering <strong>collaboration</strong> among students and early-career researchers in OR.</span>
-    </li>
-    <li>
-      <span class="objectives-icon">🎓</span>
-      <span>Providing young OR scholars and practitioners with tools to advance their careers, mainly through <strong>training</strong>.</span>
-    </li>
-    <li>
-      <span class="objectives-icon">🌍</span>
-      <span>Creating <strong>networks</strong> among young researchers and with senior leaders in OR.</span>
-    </li>
-    <li>
-      <span class="objectives-icon">💼</span>
-      <span>Connecting demand and offer in the <strong>OR job market</strong>, in academia and industry.</span>
-    </li>
-  </ul>
-</section>
-
-<!-- ===== STATS ===== -->
-<section class="section">
-  <h2>EUROYoung at a glance</h2>
-  <div class="stats">
-    <div class="stat-card">
-      <div class="stat-number">90+</div>
-      <div class="stat-label">Members</div>
+<section class="ey-section">
+  <h2>Highlights</h2>
+  <div class="ey-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4em">
+    <div>
+      <h3>5th EUROYoung Workshop &middot; Naples 2025</h3>
+      {% include video id="tkyZAbAZtEA" provider="youtube" %}
     </div>
-    <div class="stat-card">
-      <div class="stat-number">15+</div>
-      <div class="stat-label">Countries</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">5+</div>
-      <div class="stat-label">Events & Workshops</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-number">7+</div>
-      <div class="stat-label">Years of Activity</div>
+    <div>
+      <h3>1st EUROYoung (Mini) PhD School &middot; Barcelona 2024</h3>
+      {% include video id="t2--hX3yhmE" provider="youtube" %}
     </div>
   </div>
 </section>
 
-<p>
-  We endorse the
-  <a href="https://www.euro-online.org/web/pages/1654/wisdom/">
-    EURO WISDOM Forum
-  </a>
-  objectives to support, empower, and encourage the participation of all genders in OR.
-</p>
-
-<!-- ===== EXISTING HIGHLIGHTS (UNCHANGED) ===== -->
-
-<section class="section highlight-box">
-  <h2>Highlights: 5th EUROYoung Workshop – Naples 2025, Italy</h2>
-  {% include video id="tkyZAbAZtEA" provider="youtube" %}
-</section>
-
-<section class="section highlight-box">
-  <h2>Highlights: 1st EUROYoung (Mini) PhD School</h2>
-  {% include video id="t2--hX3yhmE" provider="youtube" %}
-</section>
-
-<!-- ===== NEW HIGHLIGHT: WS 2025 GALLERY ===== -->
-
-<section class="section highlight-box">
-  <h2>Photo Gallery: EUROYoung Workshop 2025, Naples, IT</h2>
-
-  <!-- Preview (first 4 images) -->
-  <div class="gallery gallery-preview">
-    <a href="/assets/images/WS_2025/WS_2025_1.jpeg"><img src="/assets/images/WS_2025/WS_2025_1.jpeg" alt="WS 2025"></a>
-    <a href="/assets/images/WS_2025/WS_2025_2.jpeg"><img src="/assets/images/WS_2025/WS_2025_2.jpeg" alt="WS 2025"></a>
-    <a href="/assets/images/WS_2025/WS_2025_3.jpeg"><img src="/assets/images/WS_2025/WS_2025_3.jpeg" alt="WS 2025"></a>
-    <a href="/assets/images/WS_2025/WS_2025_4.jpeg"><img src="/assets/images/WS_2025/WS_2025_4.jpeg" alt="WS 2025"></a>
+<section class="ey-section">
+  <h2>Photos: EUROYoung Workshop 2025, Naples</h2>
+  <div class="ey-gallery">
+      <a href="/assets/images/WS_2025/WS_2025_1.jpeg"><img src="/assets/images/WS_2025/WS_2025_1.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_2.jpeg"><img src="/assets/images/WS_2025/WS_2025_2.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_3.jpeg"><img src="/assets/images/WS_2025/WS_2025_3.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_4.jpeg"><img src="/assets/images/WS_2025/WS_2025_4.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
   </div>
-
-  <!-- Expandable -->
-  <details class="gallery-details">
-    <summary>View all photos (21)</summary>
-
-    <div class="gallery">
-      <a href="/assets/images/WS_2025/WS_2025_5.jpeg"><img src="/assets/images/WS_2025/WS_2025_5.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_6.jpeg"><img src="/assets/images/WS_2025/WS_2025_6.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_7.jpeg"><img src="/assets/images/WS_2025/WS_2025_7.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_8.jpeg"><img src="/assets/images/WS_2025/WS_2025_8.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_9.jpeg"><img src="/assets/images/WS_2025/WS_2025_9.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_10.jpeg"><img src="/assets/images/WS_2025/WS_2025_10.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_11.jpeg"><img src="/assets/images/WS_2025/WS_2025_11.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_12.jpeg"><img src="/assets/images/WS_2025/WS_2025_12.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_13.jpeg"><img src="/assets/images/WS_2025/WS_2025_13.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_14.jpeg"><img src="/assets/images/WS_2025/WS_2025_14.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_15.jpeg"><img src="/assets/images/WS_2025/WS_2025_15.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_16.jpeg"><img src="/assets/images/WS_2025/WS_2025_16.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_17.jpeg"><img src="/assets/images/WS_2025/WS_2025_17.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_18.jpeg"><img src="/assets/images/WS_2025/WS_2025_18.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_19.jpeg"><img src="/assets/images/WS_2025/WS_2025_19.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_20.jpeg"><img src="/assets/images/WS_2025/WS_2025_20.jpeg" alt="WS 2025"></a>
-      <a href="/assets/images/WS_2025/WS_2025_21.jpeg"><img src="/assets/images/WS_2025/WS_2025_21.jpeg" alt="WS 2025"></a>
+  <details class="ey-more">
+    <summary>View all 21 photos</summary>
+    <div class="ey-gallery">
+      <a href="/assets/images/WS_2025/WS_2025_5.jpeg"><img src="/assets/images/WS_2025/WS_2025_5.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_6.jpeg"><img src="/assets/images/WS_2025/WS_2025_6.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_7.jpeg"><img src="/assets/images/WS_2025/WS_2025_7.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_8.jpeg"><img src="/assets/images/WS_2025/WS_2025_8.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_9.jpeg"><img src="/assets/images/WS_2025/WS_2025_9.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_10.jpeg"><img src="/assets/images/WS_2025/WS_2025_10.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_11.jpeg"><img src="/assets/images/WS_2025/WS_2025_11.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_12.jpeg"><img src="/assets/images/WS_2025/WS_2025_12.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_13.jpeg"><img src="/assets/images/WS_2025/WS_2025_13.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_14.jpeg"><img src="/assets/images/WS_2025/WS_2025_14.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_15.jpeg"><img src="/assets/images/WS_2025/WS_2025_15.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_16.jpeg"><img src="/assets/images/WS_2025/WS_2025_16.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_17.jpeg"><img src="/assets/images/WS_2025/WS_2025_17.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_18.jpeg"><img src="/assets/images/WS_2025/WS_2025_18.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_19.jpeg"><img src="/assets/images/WS_2025/WS_2025_19.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_20.jpeg"><img src="/assets/images/WS_2025/WS_2025_20.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
+      <a href="/assets/images/WS_2025/WS_2025_21.jpeg"><img src="/assets/images/WS_2025/WS_2025_21.jpeg" alt="EUROYoung Workshop 2025 in Naples" loading="lazy"></a>
     </div>
   </details>
 </section>
 
-<section class="section highlight-box">
-  <h2>Photo Gallery: EURO Conference 2025, Leeds UK</h2>
-
-  <!-- Preview -->
-  <div class="gallery gallery-preview">
-    <a href="/assets/images/EURO2025/EURO_2025_1.jpeg"><img src="/assets/images/EURO2025/EURO_2025_1.jpeg" alt="EURO 2025"></a>
-    <a href="/assets/images/EURO2025/EURO_2025_2.jpeg"><img src="/assets/images/EURO2025/EURO_2025_2.jpeg" alt="EURO 2025"></a>
-    <a href="/assets/images/EURO2025/EURO_2025_3.jpeg"><img src="/assets/images/EURO2025/EURO_2025_3.jpeg" alt="EURO 2025"></a>
-    <a href="/assets/images/EURO2025/EURO_2025_4.jpeg"><img src="/assets/images/EURO2025/EURO_2025_4.jpeg" alt="EURO 2025"></a>
+<section class="ey-section">
+  <h2>Photos: EURO 2025 Conference, Leeds</h2>
+  <div class="ey-gallery">
+      <a href="/assets/images/EURO2025/EURO_2025_1.jpeg"><img src="/assets/images/EURO2025/EURO_2025_1.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_2.jpeg"><img src="/assets/images/EURO2025/EURO_2025_2.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_3.jpeg"><img src="/assets/images/EURO2025/EURO_2025_3.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_4.jpeg"><img src="/assets/images/EURO2025/EURO_2025_4.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
   </div>
-
-  <details class="gallery-details">
-    <summary>View all photos (13)</summary>
-
-    <div class="gallery">
-      <a href="/assets/images/EURO2025/EURO_2025_5.jpeg"><img src="/assets/images/EURO2025/EURO_2025_5.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_6.jpeg"><img src="/assets/images/EURO2025/EURO_2025_6.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_7.jpeg"><img src="/assets/images/EURO2025/EURO_2025_7.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_8.jpeg"><img src="/assets/images/EURO2025/EURO_2025_8.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_9.jpeg"><img src="/assets/images/EURO2025/EURO_2025_9.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_10.jpeg"><img src="/assets/images/EURO2025/EURO_2025_10.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_11.jpeg"><img src="/assets/images/EURO2025/EURO_2025_11.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_12.jpeg"><img src="/assets/images/EURO2025/EURO_2025_12.jpeg" alt="EURO 2025"></a>
-      <a href="/assets/images/EURO2025/EURO_2025_13.jpeg"><img src="/assets/images/EURO2025/EURO_2025_13.jpeg" alt="EURO 2025"></a>
+  <details class="ey-more">
+    <summary>View all 13 photos</summary>
+    <div class="ey-gallery">
+      <a href="/assets/images/EURO2025/EURO_2025_5.jpeg"><img src="/assets/images/EURO2025/EURO_2025_5.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_6.jpeg"><img src="/assets/images/EURO2025/EURO_2025_6.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_7.jpeg"><img src="/assets/images/EURO2025/EURO_2025_7.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_8.jpeg"><img src="/assets/images/EURO2025/EURO_2025_8.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_9.jpeg"><img src="/assets/images/EURO2025/EURO_2025_9.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_10.jpeg"><img src="/assets/images/EURO2025/EURO_2025_10.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_11.jpeg"><img src="/assets/images/EURO2025/EURO_2025_11.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_12.jpeg"><img src="/assets/images/EURO2025/EURO_2025_12.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
+      <a href="/assets/images/EURO2025/EURO_2025_13.jpeg"><img src="/assets/images/EURO2025/EURO_2025_13.jpeg" alt="EUROYoung at the EURO 2025 conference in Leeds" loading="lazy"></a>
     </div>
   </details>
 </section>
-

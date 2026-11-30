@@ -11,52 +11,18 @@ header:
 permalink: /lugano2026/
 gallery:
   - url: /assets/images/lugano26/lugano2.jpg
-    image_path: assets/images/lugano26/lugano2.jpg
-    alt: "placeholder image 1"
-    title: "Image 1 title caption"
+    image_path: /assets/images/lugano26/lugano2.jpg
+    alt: "Lake Lugano and Monte San Salvatore"
+    title: "Lake Lugano and Monte San Salvatore"
   - url: /assets/images/lugano26/lugano3.jpg
-    image_path: assets/images/lugano26/lugano3.jpg
-    alt: "placeholder image 2"
-    title: "Image 2 title caption"
+    image_path: /assets/images/lugano26/lugano3.jpg
+    alt: "The lakefront with snow-capped mountains"
+    title: "The lakefront with snow-capped mountains"
   - url: /assets/images/lugano26/lugano4.jpg
-    image_path: assets/images/lugano26/lugano4.jpg
-    alt: "placeholder image 4"
-    title: "Image 1 title caption"
+    image_path: /assets/images/lugano26/lugano4.jpg
+    alt: "A lakeside village on Lake Lugano"
+    title: "A lakeside village on Lake Lugano"
 
-gallery2:
-  - url: /assets/images/lights.jpeg
-    image_path: /assets/images/lights.jpeg
-    alt: "placeholder image 5"
-    title: "lights"
-
- 
-gallery3:
-  - url: /assets/images/castle.jpeg
-    image_path: /assets/images/castle.jpeg
-    alt: "placeholder image 5"
-    title: "castle"
-  - url: /assets/images/duomonight.jpeg
-    image_path: /assets/images/duomonight.jpeg
-    alt: "placeholder image 5"
-    title: "duomonight"
-  - url: /assets/images/square.jpeg
-    image_path: /assets/images/square.jpeg
-    alt: "placeholder image 5"
-    title: "square"
-
-gallery4:
-  - url: /assets/images/duomo.jpeg
-    image_path: /assets/images/duomo.jpeg
-    alt: "placeholder image 5"
-    title: "duomo"
-  - url: /assets/images/maradona.jpeg
-    image_path: /assets/images/maradona.jpeg
-    alt: "placeholder image 5"
-    title: "maradona"
-  - url: /assets/images/galeria.jpeg
-    image_path: /assets/images/galeria.jpeg
-    alt: "placeholder image 5"
-    title: "galleria"       
 ---
 
 <style>
@@ -94,16 +60,15 @@ gallery4:
 </nav>
 
 <h1 id="about">About</h1>
-Join us for an exciting Workshop on Operations Research in the 
-amazing city of Lugano (Switzerland), where young researchers will 
-have the chance to engage with professors and experts in the field of 
-Operations Research. The event will feature plenary talks by 
-top researchers. Beyond the academic sessions, participants can enjoy 
-networking opportunities and social activities, all set against 
-the scenic backdrop of Lugano, a city known for its  lakeside views, 
-charming streets, and Swiss-Italian culture. 
+The 6<sup>th</sup> EUROYoung Workshop took place in Lugano (Switzerland) on
+14–16 October 2026. Young researchers in Operations Research met professors
+and experts in the field through plenary talks, presentations by the participants,
+networking and social activities, against the lakeside backdrop and
+Swiss-Italian culture of Lugano.
 
-**Abstract submission is now closed!**
+<div class="notice--success" markdown="1">
+**Thank you!** The workshop is over: thanks to the speakers, the participants and the local organisers at USI and SUPSI. The next EUROYoung Workshop will be in **Munich in 2027**, see the [Workshops page](/pastworkshops/).
+</div>
 
 <h1 id="after">✨ After the workshop️</h1>
 
@@ -227,7 +192,7 @@ Click on the pictures for more details.
 </div>
 
 
-<h1 id="speakers">Committees</h1>
+<h1 id="committees">Committees</h1>
 The committee comprises the EUROYoung Board and members of the 
 <a href="https://oc.idsia.ch/"> OC Group </a> and the 
 <a href="https://www.supsi.ch/en/web/idsia/intelligent-control-for-networked-systems"> 
