@@ -118,9 +118,6 @@ charming streets, and Swiss-Italian culture.
 
 - **Lunch in a grotto:** traditional Ticino taverns serving polenta, risotto and local wine. [What is a grotto?](https://www.ticino.ch/en/travel-inspirations/grotti.html)
 
-## Sources
-
-All links go to official or tourism-board pages. I checked the boat season end date (18.10.2026), the Monte Generoso low-season note and the Ticino Ticket contents on the pages above. I could not read the 2026 funicular and Swissminiatur hours.
 <h1 id="important-info">⚠️ Important information ⚠️</h1>
 
 <p>📍 <strong>Useful places</strong> (Google Maps links):</p>
