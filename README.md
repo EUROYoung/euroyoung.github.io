@@ -54,3 +54,10 @@ npm run build    # the site in dist/
 
 Old addresses of the previous Jekyll site (`/naples2025/`, `/lugano2026/`, `/pastworkshops/`,
 `/_pages/workshop22/`, ...) redirect to the new pages; the list is in `astro.config.mjs`.
+
+## The old website
+
+The previous Jekyll site (Minimal Mistakes theme), as it was online until November 2026, is kept
+unchanged in the branch [`old-site-jekyll`](https://github.com/EUROYoung/euroyoung.github.io/tree/old-site-jekyll)
+and in the tag `jekyll-site-final`. Nothing there is deleted: any page, image or document of the
+old site can be recovered from it.
