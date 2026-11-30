@@ -13,7 +13,6 @@ const nextActivity = activities.find((a) => a.upcoming);
 const recentActivities = activities.slice(0, 3);
 const shown = [...workshops].reverse();
 const photos = galleryPhotos('WS_2025').map((src) => ({ src, alt: 'EUROYoung Workshop 2025 in Naples' }));
-const memberCount = countries.length;
 const monthOf = (d: string) => formatDate(d).split(' ')[1];
 
 const siteUrl = Astro.site?.toString();
@@ -35,7 +34,13 @@ const jsonld = {
     <HeroNetwork />
     <div class="wrap">
       <div class="hero-net-text">
-        <p class="hero-eyebrow">A Forum of EURO · {memberCount} member societies</p>
+        <ul class="hero-social" aria-label="EUROYoung online">
+          <li><a href={site.links.x} rel="noopener"><Icon name="x" /><span>X</span></a></li>
+          <li><a href={site.links.bluesky} rel="noopener"><Icon name="bluesky" /><span>Bluesky</span></a></li>
+          <li><a href={`mailto:${site.email}`}><Icon name="email" /><span>Email</span></a></li>
+          <li><a href={site.links.github} rel="noopener"><Icon name="github" /><span>GitHub</span></a></li>
+        </ul>
+        <p class="hero-eyebrow">A Forum of EURO</p>
         <h1 id="hero-title">Where young OR researchers <em>meet, learn and grow</em></h1>
         <p class="hero-net-lead">
           EUROYoung brings together PhD students, postdocs and young practitioners in Operational Research
