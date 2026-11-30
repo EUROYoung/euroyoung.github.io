@@ -69,6 +69,7 @@ const jsonld = {
         {w.plenaries?.length ? <li><Icon name="mic" />{w.plenaries.length} {w.kind === 'school' ? 'teachers' : 'plenary speakers'}</li> : null}
       </ul>
     </div>
+    {w.image_credit && <small class="photo-credit">{w.image_credit}</small>}
   </section>
 
   <div class="ws-layout">

@@ -762,6 +762,7 @@ details.archive .card { background: var(--paper); }
 }
 .ws-hero.no-photo::before { display: none; }
 .ws-hero .wrap { padding-top: clamp(3rem, 9vh, 5.5rem); padding-bottom: clamp(2.5rem, 7vh, 4rem); }
+.photo-credit { position: absolute; right: 0.8rem; bottom: 0.5rem; font-size: 0.68rem; color: rgba(230, 240, 255, 0.6); }
 .crumbs { font-family: var(--font-mono); font-size: 0.78rem; margin: 0 0 1rem; color: rgba(230, 240, 255, 0.75); }
 .crumbs a { color: #2afcff; }
 .ws-hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 500; letter-spacing: -0.025em; margin: 0 0 0.4rem; color: #fff; }

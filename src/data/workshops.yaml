@@ -98,6 +98,8 @@
   start: '2023-06-05'
   end: '2023-06-06'
   venue: ESSEC Business School, Cergy campus
+  image: /assets/images/workshops/paris.jpg
+  image_credit: 'Photo: Jebulon, Wikimedia Commons (CC0)'
   summary: Two days at ESSEC Business School, in the Paris suburb of Cergy, with 40 participants, contributed talks
     and two invited talks.
   facts:

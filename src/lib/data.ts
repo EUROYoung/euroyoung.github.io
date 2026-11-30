@@ -39,6 +39,7 @@ export interface Workshop {
   upcoming?: boolean;
   venue?: string;
   image?: string;
+  image_credit?: string;
   summary: string;
   facts?: string[];
   plenaries?: Person[];
