@@ -1,0 +1,693 @@
+# EUROYoung workshops and PhD schools, oldest first.
+# Each one gets a page at /workshops/<id>/ ; extra sections (programme, committees, venue)
+# live in src/content/workshops/<id>.md
+- id: seville-2019
+  number: 1
+  kind: workshop
+  title: 1st EUROYoung Workshop
+  city: Seville
+  country: Spain
+  lat: 37.3772
+  lon: -5.9869
+  start: '2019-05-02'
+  end: '2019-05-03'
+  venue: University of Seville
+  image: /assets/images/workshops/seville.jpg
+  summary: 'The first EUROYoung Workshop: two days of contributed talks, tutorials and plenary lectures for young
+    OR researchers, with no fees, free accommodation for 48 participants and free meals.'
+  facts:
+  - No registration fee
+  - Free accommodation for 48 participants
+  - Contributed talks and tutorial sessions
+  - Networking and tutoring with the invited speakers
+  plenaries:
+  - name: Ana Viana
+    affiliation: INESC TEC, Portugal
+    website: https://www.inesctec.pt/en/people/ana-viana
+  - name: Federico Perea
+    website: https://scholar.google.com/citations?user=DzigbIgAAAAJ
+  organisers:
+  - Marina Leal (University of Seville)
+  - Moises Rodriguez (University of Seville)
+  - Alberto Santini (Universitat Pompeu Fabra)
+  - Martina Fischetti (Vattenfall)
+  - Lavinia Amorosi (Sapienza University of Rome)
+  sponsors:
+  - EURO
+  - IMUS, Institute of Mathematics of the University of Seville
+  - Research group FQM-331 (Andalusian Regional Government)
+  - Vice-rectorate of Institutional Relations, University of Seville
+  - Doctoral Programme in Mathematics, University of Seville
+  legacy: /_pages/workshop19/index.html
+  sponsor_logos:
+  - src: /assets/images/seville2019/euro.png
+    alt: EURO
+  - src: /assets/images/seville2019/imus-logo.png
+    alt: IMUS
+  - src: /assets/images/seville2019/fqm331.png
+    alt: Junta de Andalucía FQM-331
+  - src: /assets/images/seville2019/vr.png
+    alt: University of Seville, Vice-rectorate of Institutional Relations
+  city_photos:
+  - src: /assets/images/seville2019/sevilla.jpg
+    alt: Plaza de España, Seville
+  - src: /assets/images/seville2019/alcazar.jpg
+    alt: The Real Alcázar of Seville
+  - src: /assets/images/seville2019/feria-de-abril.jpg
+    alt: The Feria de Abril
+- id: porto-2022
+  number: 2
+  kind: workshop
+  title: 2nd EUROYoung Workshop
+  city: Porto
+  country: Portugal
+  lat: 41.178
+  lon: -8.596
+  start: '2022-06-21'
+  end: '2022-06-22'
+  venue: INESC TEC and Faculty of Engineering of the University of Porto (FEUP)
+  image: /assets/images/workshops/porto.jpg
+  summary: Two days at INESC TEC and FEUP with 45 participants, contributed talks on scheduling, energy, logistics
+    and sports, and two invited talks.
+  facts:
+  - 45 participants
+  - Fee of 50 € with two nights of accommodation
+  - Social activity and social dinner in Porto
+  - Lunches at the university canteen
+  plenaries:
+  - name: Renata Mansini
+    affiliation: University of Brescia, Italy
+    title: 'Kernel Search and general purpose methods: the relevance of MIP solvers in the development of modern
+      heuristics for mixed integer linear programming problems'
+  - name: Pedro Amorim
+    affiliation: INESC TEC and University of Porto, Portugal
+    title: 'The practice and impact of OR: lessons learned'
+  organisers:
+  - Maria João Santos (INESC TEC)
+  - Sara Martins (FEUP)
+  - Alberto Santini
+  legacy: /_pages/workshop22/
+- id: cergy-2023
+  number: 3
+  kind: workshop
+  title: 3rd EUROYoung Workshop
+  city: Cergy (Paris)
+  country: France
+  lat: 49.0334
+  lon: 2.0768
+  start: '2023-06-05'
+  end: '2023-06-06'
+  venue: ESSEC Business School, Cergy campus
+  image: /assets/images/workshops/paris.jpg
+  image_credit: 'Photo: Jebulon, Wikimedia Commons (CC0)'
+  summary: Two days at ESSEC Business School, in the Paris suburb of Cergy, with 40 participants, contributed talks
+    and two invited talks.
+  facts:
+  - 40 participants
+  - Fee of 100 € with two nights of accommodation
+  - Social dinner in Pontoise
+  - Lunches and coffee breaks
+  plenaries:
+  - name: Ivana Ljubić
+    affiliation: ESSEC Business School, France
+    title: Benders Adaptive-Cuts Method for Two-Stage Stochastic Programs
+    website: https://faculty.essec.edu/en/cv/en-ljubic-ivana/
+  - name: Leo Liberti
+    affiliation: CNRS LIX, École Polytechnique, France
+    title: Career games with advice in relation to topic detection and community formation
+    website: https://www.lix.polytechnique.fr/~liberti/
+  organisers:
+  - Diego Delle Donne (ESSEC Business School)
+  - Alberto Santini (ESSEC Business School)
+  sponsors:
+  - EURO
+  - ESSEC Business School (CERESSEC)
+  - DecisionBrain
+  documents:
+  - label: Book of abstracts
+    href: /assets/files/cergy-2023-book-of-abstracts.pdf
+  legacy: /_pages/workshop23/
+- id: barcelona-2024
+  number: 4
+  kind: school
+  title: 1st EUROYoung (Mini) PhD School
+  subtitle: Planetary Wellbeing
+  city: Barcelona
+  country: Spain
+  lat: 41.3906
+  lon: 2.1914
+  start: '2024-09-04'
+  end: '2024-09-06'
+  venue: Department of Economics and Business, Universitat Pompeu Fabra (Campus Ciutadella)
+  image: /assets/images/workshops/barcelona.jpg
+  summary: Three days of lectures by four leading researchers on OR for planetary wellbeing, with a round table,
+    a guided tour of Sant Pau and a human towers workshop.
+  facts:
+  - Four two-part lectures
+  - Fee of 100 € with three nights of accommodation
+  - Guided tour of the Sant Pau modernist complex
+  - Human towers workshop and paella lunch
+  video: t2--hX3yhmE
+  plenaries:
+  - name: Claudia Archetti
+    affiliation: ESSEC Business School, France
+    photo: /assets/images/barcelona2024/archetti.jpg
+    title: Challenging problems in last-mile and same-day delivery
+    bio:
+    - Claudia Archetti is Full Professor of Operations Research at ESSEC Business School, France. She is member
+      of the Operations Management & Operations Research (OMOR) Research Cluster. From September 2022, she is Associate
+      Dean of Chairs at ESSEC.
+    - She teaches Decision Analytics, Optimimization for Decision Making, Introduction to Optimization and Math
+      Refresher in ESSEC MSc and PhD programs. Prior to joining ESSEC in 2019, she was appointed at the University
+      of Brescia as Assistant Professor in 2005 and as Associate Professor in 2014.
+    - Her research interests include models and algorithms for vehicle routing problems; mixed integer mathematical
+      programming models for the minimization of the sum of inventory and transportation costs in logistic networks;
+      exact and heuristic algorithms for supply-chain management; reoptimization of combinatorial optimization problems.
+    - Claudia Archetti has carried out the scientific activity in collaboration with Italian and foreign colleagues
+      and published joint papers with some of the best researchers at the international level.
+    - She is author of more than 100 papers in international journals. She was EURO VIP 3, in charge on piblications
+      and communication. She was Area Editor of Computers and Operations Research. She is co-Editor in Chief of
+      Networks and member of the Editorial Board of European Journal of Operational Research and EURO Journal on
+      Computational Optimizartion.
+    website: https://faculty.essec.edu/en/cv/archetti-claudia/
+  - name: Michel Bierlaire
+    affiliation: EPFL, Switzerland
+    photo: /assets/images/barcelona2024/bierlaire.jpg
+    title: 'Modeling irrational behavior: an optimization approach'
+    bio:
+    - Michel Bierlaire is a professor at EPFL (École Polytechnique Fédérale de Lausanne) and the head of the Transport
+      and Mobility Laboratory.
+    - He received a PhD in mathematics from University of Namur in 1996 and then joined as a research associate
+      the Intelligent Transportation Systems Program at the Massachusetts Institute of Technology. In 1998, he joined
+      EPFL as a senior scientist at the Operations Research Group at the Institute of Mathematics. In 2006, he was
+      made associate professor at the EPFL's School of Architecture, Civil and Environmental Engineering and became
+      the founding director of the Transport and Mobility Laboratory. Since 2012, he has been a full professor at
+      the EPFL, where he created in 2010 the Doctoral Program in Civil and Environmental Engineering, that he chaired
+      until 2017. In 2012, Michel founded hEART, the European Association for Research in Transportation that he
+      chaired from 2012 to 2015.
+    - Michel's research targets at developing mathematical models replicating the complexity of mobility behavior
+      of individuals and goods for all modes of transportation. He aims to develop solutions to transportation problems
+      that also include the implications of mobility on land use, economics, and the environment. His work focuses
+      on modeling travel behaviors by employing choice and activity-based models; on developing operations research
+      models based on vehicle routing, scheduling, and timetabling; and on the fusion of those models. His further
+      interests encompass intelligent transportation systems and the reproduction of pedestrian flow patterns.
+    - He creates and tests mathematical models and algorithms for applications in operations research that include
+      continuous and discrete optimization, queuing theory, graphs, and simulation. Apart from implementations in
+      transportation demand analysis, his work also finds active use in other domains such as marketing and image
+      analysis. His multidisciplinary research draws next to mathematics also on computer vision, image analysis,
+      hospital management and marketing.
+    website: https://en.wikipedia.org/wiki/Michel_Bierlaire
+  - name: Elena Fernández
+    affiliation: University of Cádiz, Spain
+    photo: /assets/images/barcelona2024/fernandez.jpg
+    title: 180 minutes of arc routing
+    bio:
+    - Elena Fernández is full professor of Operational Research at the University of Cadiz in Spain. After her Master's
+      in mathematics at the University of Zaragoza, she obtained her PhD in computer science at the Polythecnical
+      University of Catalonia. She worked at the University of the Basque Country and later was associate and then
+      full professor at the Polytechincal University of Catalonia. She moved to the University of Cadiz in 2019.
+    - 'Her research spans a wide range of topics: location analysis, network design, and vehicle routing are the
+      most prominent. She worked extensively with exact and heuristic methods, and has published more than a hundred
+      paper that received more than five thousand citations.'
+    - 'She is also very active in the national and European O.R. communities: she was president of EURO, and director
+      of the scientific committee of the Spanish O.R. and Statistics Society. In 2021, she received the Lifetime
+      Achievement in Location Analysis by the Location Analysis chapter of INFORMS.'
+    website: https://en.wikipedia.org/wiki/Elena_Fern%C3%A1ndez
+  - name: David Pisinger
+    affiliation: Technical University of Denmark
+    photo: /assets/images/barcelona2024/pisinger.png
+    title: Offshore wind farm design - exact and heuristic methods
+    bio:
+    - David Pisinger is professor of Operations Research at DTU Management, Technical University of Denmark. His
+      research interests include renewable energy optimisation, maritime and railway optimisation, vehicle routing
+      problems, car-/bike-sharing, application of drones as well as vehicle loading problems. He has been leading
+      several research projects within maritime and railway logistics, aiming at improving the environmental footprint
+      of transportation. In 2023, he was awarded a prestigious ERC Advanced Grant with project "DECIDE - Machine
+      learning for decision making under uncertainty".
+    - David received the Hedorf Fond's prize for Transport Research 2013, and the Teaching prize 2016 at DTU Management.
+      In 2019, he was one of the finalists for the Franz Edelman award. Over the years, he has been supervising
+      more than 20 PhD students of whom two have received the VeRoLog dissertation prize, one has received the TSL
+      dissertation prize, and one has received the EURO doctoral dissertation award.
+    - He has written more than 100 papers and, with Silvano Martello, he i the author of a fundamental text on Knapsack
+      Problems. He is Area editor of Transportation Science, and Associate editor of Transportation Research part
+      C, the European Journal of Operational Research, Computers & Operations Research, among others.
+    website: https://orbit.dtu.dk/en/persons/david-pisinger
+  plenaries_label: Teachers
+  organisers:
+  - Alberto Santini (Universitat Pompeu Fabra)
+  - Vanesa Guerrero (Universidad Carlos III de Madrid)
+  sponsors:
+  - EURO
+  - Planetary Wellbeing (UPF)
+  - BSE Data Science Center
+  - SEIO, Spanish Society of Statistics and Operations Research
+  legacy: /_pages/phdschool24/
+  sponsor_logos:
+  - src: /assets/images/barcelona2024/euro.png
+    alt: EURO
+  - src: /assets/images/barcelona2024/pw.png
+    alt: UPF Centre for Studies on Planetary Wellbeing
+  - src: /assets/images/barcelona2024/bse-data-science-center.jpg
+    alt: BSE Data Science Center
+  - src: /assets/images/barcelona2024/seio.png
+    alt: SEIO
+  city_photos:
+  - src: /assets/images/barcelona2024/sant_pau.jpg
+    alt: The Sant Pau modernist complex
+  - src: /assets/images/barcelona2024/castells.jpg
+    alt: Human towers (castells)
+  - src: /assets/images/barcelona2024/paella.jpg
+    alt: The communal paella lunch
+- id: naples-2025
+  number: 5
+  kind: workshop
+  title: 5th EUROYoung Workshop
+  city: Naples
+  country: Italy
+  lat: 40.827
+  lon: 14.191
+  start: '2025-10-15'
+  end: '2025-10-17'
+  venue: University of Naples Federico II, Piazzale Tecchio 80
+  image: /assets/images/workshops/naples.jpg
+  summary: Three days at the University of Naples Federico II with four plenary talks, contributed sessions, a career
+    panel with the plenary speakers and the social programme in Naples.
+  video: tkyZAbAZtEA
+  plenaries:
+  - name: Maurizio Boccia
+    affiliation: University of Naples Federico II, Italy
+    photo: /assets/images/MBoccia2.jpeg
+    title: Exact and ML-guided Matheuristic approaches for a Truck-and-Drone delivery problem
+    abstract:
+    - The growth of e-commerce has increased the demand for fast deliveries, encouraging the use of drones in logistics.
+      Despite benefits such as speed and lower costs, drones have limited range and capacity. To address this, hybrid
+      truck-and-drone systems have been proposed, in which the truck also acts as a drone base. In particular, the
+      Flying Sidekick Traveling Salesman Problem (FS-TSP) is a foundational model aimed at minimizing delivery time
+      through coordinated use of both vehicles.
+    - In this talk, we will explore different formulations proposed in literature for this problem and present a
+      comparison between branch-and-cut and branch-and-price approaches to solve the FS-TSP. Finally, we investigate
+      the development of novel matheuristic approaches that, for each instance, address a reduced-complexity version
+      of the original problem, obtained through the application of data science and machine learning methods.
+    bio:
+    - Maurizio Boccia is a full professor of Operations Research at the University of Naples Federico II, Italy.
+      His research interests include large-scale linear integer programming and the development of exact and heuristic
+      methods for complex combinatorial and network optimization problems, with applications in scheduling, location,
+      routing, and location-routing. He also focuses on truck-and-drone routing problems and has collaborated with
+      several international institutions, including CORE (Belgium), SINTEF ICT (Norway), and the University of Quebec-Montreal.
+    - He is a member of the Board of Professors of the Ph.D. program in Information Technology and Electrical Engineering
+      (ITEE) at the University of Naples Federico II. He has been the scientific coordinator of multiple European,
+      national, and regional research units, as well as numerous collaborations with private companies such as OptRail
+      S.r.l., NGI SpA, ITALTEL SpA, Elasis SpA, and ITALDATA SpA.
+    website: https://scholar.google.com/citations?hl=en&user=M9k7ePwAAAAJ
+    slides: /assets/pdffiles/MaurizioBoccia.pdf
+  - name: Dolores Romero Morales
+    affiliation: Copenhagen Business School, Denmark
+    photo: /assets/images/DoloresRomeroMorales2.jpg
+    title: 'Local Explainability in Machine Learning: A collective framework'
+    abstract:
+    - State-of-the-art Artificial Intelligence (AI) and Machine Learning (ML) algorithms have become ubiquitous
+      across industries due to their high predictive performance. However, despite their widespread deployment,
+      these models are often criticized for their lack of transparency and accountability. Their “black-box” nature
+      obscures the reasoning behind decisions, limiting trust and hindering their integration in critical, data-driven
+      decision-making processes. Moreover, algorithmic decisions can perpetuate or even amplify societal biases,
+      leading to unfair and discriminatory outcomes. This concern is especially pressing in high-stakes domains
+      such as healthcare, criminal justice, and credit scoring, where unfair model behavior can significantly impact
+      individuals' lives.
+    - In the burgeoning field of Explainable Artificial Intelligence, the goal is to shed light on black-box machine
+      learning models. Local Interpretable Model-Agnostic Explanations (LIME) is a popular tool, that, given a prediction
+      model and an instance, builds a surrogate linear model which yields similar predictions around the instance.
+      When LIME is applied to a group of instances, independent linear models are obtained, which may hinder overall
+      explainability.
+    - 'In this talk we propose a novel framework, called Collective LIME (CLIME), where the surrogate models built
+      for the different instances are linked, being smooth with respect to the coordinates of the instances. With
+      this collective approach, CLIME enables one to control global sparsity, i.e., which features are used ever,
+      even if sparse models are built for each instance. In addition, CLIME builds Generalized Linear Models as
+      surrogates, enabling us to address with the very same methodology different prediction tasks: classification,
+      regression, and regression of counting data. We will show how classic Operations Research models, such as
+      the Knapsack Problem, are relevant to obtain satisfactory CLIME solutions. We will end the talk illustrating
+      our approach on a collection of benchmark datasets.'
+    bio:
+    - Dolores Romero Morales is a professor of Operations Research at Copenhagen Business School, Denmark. Her areas
+      of expertise include explainability and fairness in data science as well as sustainable supply chain management.
+      Dolores currently serves as the Editor-in-Chief of TOP and as an associate editor of the Journal of the Operational
+      Research Society as well as the INFORMS Journal on Data Science. Moreover, she is an Honorary SAS Fellow and
+      a member of the SAS Academic Advisory Board.
+    - Among her recent achievements, Dolores (together with her co-authors) was awarded the 2024 Spanish Society
+      of Statistics and Operations Research — BBVA Foundation Award for the best contribution in statistics and
+      operations research applied to data science and big data published in the European Journal of Operational
+      Research. Beyond research, Dolores actively supports early-career researchers through initiatives such as
+      YoungWomen4OR, a program within the EURO WISDOM Forum that aims at increasing the visibility of young female
+      researchers in operations research across EURO.
+    website: https://www.cbs.dk/en/research/departments-and-centres/department-of-economics/staff/drmeco
+    slides: /assets/pdffiles/DoloresRomero.pdf
+  - name: Martin Schmidt
+    affiliation: Trier University, Germany
+    photo: /assets/images/MartinSchmidt2.jpg
+    title: A Gentle and Incomplete Introduction to Bilevel Optimization
+    abstract:
+    - Bilevel optimization is a field of mathematical programming in which some variables are constrained to be
+      the solution of another optimization problem. As a consequence, bilevel optimization is able to model hierarchical
+      decision making processes. This is appealing for modeling real-world problems, but it also makes the resulting
+      optimization models hard to solve in theory and practice. The scientific interest in computational bilevel
+      optimization increased a lot over the last decade and is still growing - in particular due to many applications.
+    - In this tutorial, we discuss the most important aspects that render bilevel problems more challenging than
+      single-level optimization problems and present the basic structural theory for linear bilevel models as well
+      as the basic techniques for solving them. After these basics, we will also discuss some exemplary recent contribution
+      in the field.
+    bio:
+    - Martin Schmidt is a professor of Nonlinear Optimization at Trier University, Germany. His research interests
+      include bilevel optimization, optimization under uncertainty, equilibrium models, and applications in energy
+      markets. He is the speaker of the research training group Algorithmic Optimization at Trier University, a
+      fellow of the Energy Campus Nuremberg, and a member of the International Scientific Committee of the Instituto
+      Universitario de Investigación de Matemáticas y Aplicaciones of Universidad de Zaragoza.
+    - Martin currently serves on the editorial board of Optimization Letters and he is an associate editor of the
+      Journal of Optimization Theory and Applications, OR Spectrum, and the EURO Journal on Computational Optimization,
+      as well as a technical editor of Mathematical Programming Computation.
+    - Among his recent achievements, Martin (together with his co-authors) was awarded the Optimization Letters
+      Best Paper Award, the Marguerite Frank Award for the best EURO Journal on Computational Optimization paper,
+      and the Mathematical Methods of Operations Research Best Paper Award, all in 2021.
+    website: https://martinschmidt.squarespace.com/
+    slides: /assets/pdffiles/MartinSchmidt.pdf
+  - name: M. Grazia Speranza
+    affiliation: University of Brescia, Italy
+    photo: /assets/images/MGrazia2.jpg
+    title: Optimization in transportation and logistics
+    abstract:
+    - Technological advancements over the past few decades have significantly transformed the way people travel
+      and how goods are transported. Today, a systemic approach to problem-solving and the use of advanced analytical
+      methods are more essential than ever.
+    - In this talk, we will explore key trends in the application of optimization models and algorithms within transportation
+      and logistics, along with some recent developments in the field.
+    bio:
+    - M. Grazia Speranza is full professor of Operations Research at the University of Brescia. She was President
+      of the International Federation of Operational Research Societies (IFORS), of the association of European
+      Operational Research Societies (EURO) and of the Transportation Science and Logistics (TSL) society of INFORMS.
+    - Grazia’s research is in the area of mixed integer programming and combinatorial optimization, with a focus
+      on applications to transportation and logistics. She is author of more than 200 papers. She is currently a
+      member of the advisory board of editors for Transportation Science, editor of the series EURO Advanced Tutorials
+      in Operational Research, and a member of the editorial boards of the EURO Journal on Transportation and Logistics,
+      International Transactions in Operational Research, and 4OR.
+    - Grazia is cited in the “World’s 2% Top Scientists” ranking. She is also recognized as one of the Top 100 Italian
+      Women in STEM. She was awarded with the Laurea honoris causa by the University of Freiburg, Switzerland. She
+      is a member of the Academy of Sciences of the University of Bologna and was awarded as an Italian Knowledge
+      Leader by the Convention Bureau Italia. In 2024 she received the EURO Gold medal and was nominated INFORMS
+      Fellow.
+    website: https://scholar.google.com/citations?hl=en&user=48zUfJ4AAAAJ
+    slides: /assets/pdffiles/GraziaSperanza.pdf
+  documents:
+  - label: Programme (PDF)
+    href: /assets/pdffiles/Programma_EUROYoung.pdf
+  - label: Book of abstracts
+    href: /assets/pdffiles/EUROYoung25_Book.pdf
+  photos: WS_2025
+  legacy: /naples2025/
+  committees:
+  - name: Scientific committee
+    members:
+    - name: Marta Baldomero-Naranjo
+      affiliation: Universidad de Cádiz, Spain
+      role: co-chair
+    - name: Yasmine Beck
+      affiliation: ESSEC Business School, France
+    - name: Martina Cerulli
+      affiliation: University of Salerno, Italy
+    - name: Laura Davila-Pena
+      affiliation: Universidade de Santiago de Compostela, Spain
+    - name: Antonio Diglio
+      affiliation: University of Naples Federico II, Italy
+    - name: Andrea Mancuso
+      affiliation: University of Naples Federico II, Italy
+      role: co-chair
+    - name: Adriano Masone
+      affiliation: University of Naples Federico II, Italy
+    - name: Alan Osorio-Mora
+      affiliation: RPTU Kaiserslautern-Landau, Germany
+    - name: Carmela Piccolo
+      affiliation: University of Naples Federico II, Italy
+    - name: Claudio Sterle
+      affiliation: University of Naples Federico II, Italy
+  - name: Organising committee
+    members:
+    - name: Danilo Amitrano
+      affiliation: University of Naples Federico II, Italy
+    - name: Marta Baldomero-Naranjo
+      affiliation: Universidad de Cádiz, Spain
+      role: co-chair
+    - name: Martina Doneda
+      affiliation: University of Bergamo, Italy
+    - name: Gabriele Murano
+      affiliation: University of Salerno, Italy
+    - name: Andrea Mancuso
+      affiliation: University of Naples Federico II, Italy
+      role: co-chair
+    - name: Adriano Masone
+      affiliation: University of Naples Federico II, Italy
+    - name: Eduardo Pipicelli
+      affiliation: University of Naples Federico II, Italy
+    - name: Carmine Sorgente
+      affiliation: University of Salerno, Italy
+  city_photos:
+  - src: /assets/images/napoli1.jpeg
+    alt: The Gulf of Naples with Mount Vesuvius
+  - src: /assets/images/napoli2.jpeg
+    alt: The Sorrento coast at sunset
+  - src: /assets/images/napoli5.jpeg
+    alt: View over Naples towards Mount Vesuvius
+  - src: /assets/images/castle.jpeg
+    alt: Castel Nuovo (Maschio Angioino)
+  - src: /assets/images/duomonight.jpeg
+    alt: Piazza del Plebiscito at dusk
+  - src: /assets/images/square.jpeg
+    alt: Piazza del Plebiscito and the Royal Palace
+  - src: /assets/images/duomo.jpeg
+    alt: Basilica of San Francesco di Paola
+  - src: /assets/images/maradona.jpeg
+    alt: The Maradona mural in the Spanish Quarter
+  - src: /assets/images/galeria.jpeg
+    alt: Galleria Umberto I
+  - src: /assets/images/lights.jpeg
+    alt: Evening lights in the Spanish Quarter
+  sponsor_logos:
+  - src: /assets/images/EURO.png
+    alt: EURO
+  - src: /assets/images/UNINA.jpeg
+    alt: University of Naples Federico II
+  - src: /assets/images/logo_scuola.png
+    alt: Scuola Politecnica e delle Scienze di Base, University of Naples Federico II
+  - src: /assets/images/OPSLab.png
+    alt: OPS Lab
+  - src: /assets/images/AIRO.png
+    alt: AIRO
+  - src: /assets/images/ayroyoung.png
+    alt: AIRO Young
+  - src: /assets/images/hexaly-orange.svg
+    alt: Hexaly
+  - src: /assets/images/otherlogo.png
+    alt: Multiprotexion, ITS and Scutum
+- id: lugano-2026
+  number: 6
+  kind: workshop
+  title: 6th EUROYoung Workshop
+  city: Lugano
+  country: Switzerland
+  lat: 46.023
+  lon: 8.957
+  start: '2026-10-14'
+  end: '2026-10-16'
+  venue: USI - SUPSI East Campus, Lugano
+  image: /assets/images/workshops/lugano.jpg
+  summary: Three days at the USI - SUPSI East Campus, organised with IDSIA, with three plenary talks, a panel on
+    writing grants after the PhD, a visit to CSCS and the social dinner on the lake.
+  plenaries:
+  - name: Alberto Ceselli
+    affiliation: University of Milan, Italy
+    photo: /assets/images/lugano26/ACeselli.JPG
+    title: 'From Models to Decisions: Designing and Validating Optimization-Based Decision Systems'
+    abstract:
+    - Operations Research has developed, over decades, powerful methodological foundations for modeling and solving
+      complex decision problems. Yet strong model and solver performance does not automatically translate into operational
+      use or impact. In fact, the operational performance of an optimization method depends not only on the formulation
+      and algorithms, but also on the data, the representation of uncertainty, the surrounding workflow, and the
+      way recommendations are interpreted and implemented. I argue that increasing the impact of optimization requires
+      moving from isolated models and algorithms toward the integrated design of the full chain from data to decision.
+      Drawing on both academic and industrial case studies, I will examine how interactions with data pipelines,
+      software components, and human decision-makers affect model formulation, algorithm design, validation, and
+      implementation, including instances in which technically strong solutions were overridden, substantially revised,
+      or failed to produce the expected operational effect. The discussion will distinguish model-level performance
+      from the acceptance, implementation, and operational effects of optimization recommendations. It will also
+      identify research opportunities concerning data integration, model validation, interactive optimization, and
+      the incorporation of user feedback. The objective is to show how the methodological strengths of Operations
+      Research can be retained while optimization is embedded in decision processes that can be evaluated in practice.
+    bio:
+    - Alberto Ceselli is a Full Professor in the Department of Computer Science at the University of Milan. He received
+      his Ph.D. in 2006 and spent research periods as a visiting scholar at leading European institutions, including
+      TU Berlin, Politecnico di Milano, INRIA Sophia Antipolis, RWTH Aachen, Université Paris XIII, and ESSEC Business
+      School.
+    - His research focuses on computational integer programming, prescriptive data analytics, and bridging optimization
+      with data-driven decision-making.
+    - He is actively engaged in technology transfer, collaborating with industry on applications in network optimization,
+      smart cities, and digital industry. He also coordinates the department’s relations with its industrial advisory
+      board.
+    website: https://homes.di.unimi.it/ceselli/
+  - name: Daniel Kuhn
+    affiliation: EPFL, Switzerland
+    photo: /assets/images/lugano26/DKhun.jpg
+    title: Metrizing Fairness
+    abstract:
+    - We study supervised learning problems that have significant effects on individuals from two demographic groups,
+      and we seek predictors that are fair with respect to a group fairness criterion such as statistical parity
+      (SP). A predictor is SP-fair if the distributions of predictions within the two groups are close in Kolmogorov
+      distance, and fairness is achieved by penalizing the dissimilarity of these two distributions in the objective
+      function of the learning problem. In this paper, we identify conditions under which hard SP constraints are
+      guaranteed to improve predictive accuracy. We also showcase conceptual and computational benefits of measuring
+      unfairness with integral probability metrics (IPMs) other than the Kolmogorov distance. Conceptually, we show
+      that the generator of any IPM can be interpreted as a family of utility functions and that unfairness with
+      respect to this IPM arises if individuals in the two demographic groups have diverging expected utilities.
+      We also prove that the unfairness-regularized prediction loss admits unbiased gradient estimators, which are
+      constructed from random mini-batches of training samples, if unfairness is measured by the squared L2-distance
+      or by a squared maximum mean discrepancy. In this case, the fair learning problem is susceptible to efficient
+      stochastic gradient descent (SGD) algorithms. Numerical experiments on synthetic and real data show that these
+      SGD algorithms outperform state-of-the-art methods for fair learning in that they achieve superior accuracy-unfairness
+      trade-offs - sometimes orders of magnitude faster.
+    bio:
+    - Daniel Kuhn is Professor of Operations Research at the College of Management of Technology at EPFL, where
+      he holds the Chair of Risk Analytics and Optimization (RAO). His current research interests are focused on
+      data-driven optimization, the development of efficient computational methods for the solution of stochastic
+      and robust optimization problems and the design of approximation schemes that ensure their computational tractability.
+      This work is primarily application-driven, the main application areas being engineered systems, machine learning,
+      business analytics and finance. Before joining EPFL, Daniel Kuhn was a faculty member in the Department of
+      Computing at Imperial College London (2007-2013) and a postdoctoral research associate in the Department of
+      Management Science and Engineering at Stanford University (2005-2006). He holds a PhD degree in Economics
+      from University of St. Gallen and an MSc degree in Theoretical Physics from ETH Zurich. He is the editor-in-chief
+      of Mathematical Programming.
+    website: https://people.epfl.ch/daniel.kuhn?lang=en
+  - name: Monique Laurent
+    affiliation: Centrum Wiskunde & Informatica, and Tilburg University, Netherlands
+    photo: /assets/images/lugano26/MLaurent.jpeg
+    title: 'Graph elliptopes: combinatorial, geometric and algebraic aspects'
+    abstract:
+    - The set of nxn positive semidefinite matrices with an all-ones diagonal (aka correlation matrices) is a well-studied
+      convex set, known as the elliptope En. It plays an important role within several research areas, including
+      distance geometry, matrix completion problems, combinatorial optimization, and algebraic statistics. For instance,
+      the elliptope En provides the semidefinite relaxation underlying the celebrated 0.878-approximation algorithm
+      of Goemans & Williamson (1995) for the max-cut problem, and its projection E(G) onto the subspace indexed
+      by the edge set of a graph G is at the core of the PSD matrix completion problem. Testing membership in E(G)
+      is a basic instance of semidefinite programming feasibility problem, whose exact complexity status is still
+      unknown. We will discuss some old and new results about graph elliptopes. For some graph classes (chordal,
+      series-parallel, and cycle-completable graphs), the associated graph elliptope E(G) admits a structural characterization
+      involving PSD constraints and related metric polyhedra. Interestingly, this uncovers a tight link with trigonometric
+      parametric representations of certain algebraic varieties. We aim to highlight these combinatorial, geometric
+      and algebraic connections. As a byproduct, while - by construction - every graph elliptope E(G) is a spectrahedral
+      shadow, one can show that E(G) is a spectrahedron (i.e., the feasibility region of an SDP) precisely when
+      the graph G is chordal. Based on joint work with Francesco Mascarin and Simon Telen.
+    bio:
+    - Monique Laurent obtained her PhD in Mathematics at the University Paris Diderot in 1986. During her PhD studies,
+      she was a visiting researcher at New York University in the period 1984–1986. After two years as a researcher
+      at CNET (Paris), she became a researcher at CNRS in 1988, affiliated first with University Paris Dauphine
+      and from 1992 with École Normale Supérieure. In 1990–1992, she visited the Institute of Discrete Mathematics
+      in Bonn as a Humboldt Fellow. From 1997, she joined CWI as a senior researcher. She was group leader of Networks
+      and Optimization (N&O) between 2005 and 2016, and a member of the CWI Management Team between 2016 and 2021.
+      She has also been affiliated as a part-time full professor at Tilburg University since 2009. She became a
+      SIAM Fellow in 2017, a EUROPT Fellow in 2021, and she received the Khachiyan Prize 2023 from the INFORMS Optimization
+      Society.
+    website: https://homepages.cwi.nl/~monique/
+  documents:
+  - label: Programme (PDF)
+    href: /assets/pdffiles/schedule.pdf
+  - label: Book of abstracts
+    href: /assets/pdffiles/boa_lugano_26.pdf
+  - label: Practical information
+    href: /assets/pdffiles/euroyoung2026_practical_info.pdf
+  legacy: /lugano2026/
+  committees:
+  - name: 'Scientific committee: EUROYoung board'
+    members:
+    - name: Marta Baldomero-Naranjo
+      affiliation: Universidad de Cádiz, Spain
+      role: co-chair
+    - name: Yasmine Beck
+      affiliation: Eindhoven University of Technology, The Netherlands
+    - name: Laura Davila-Pena
+      affiliation: Universidade de Santiago de Compostela, Spain
+    - name: Andrea Mancuso
+      affiliation: University of Naples Federico II, Italy
+      role: co-chair
+    - name: Alan Osorio-Mora
+      affiliation: RPTU Kaiserslautern-Landau, Germany
+  - name: 'Scientific committee: local members'
+    members:
+    - name: Saverio Basso
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+    - name: Luis Felipe Vargas
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+    - name: Eleonora Vercesi
+      affiliation: Università della Svizzera italiana, Dalle Molle Institute of Artificial Intelligence - USI, SUPSI
+  - name: Organising committee
+    members:
+    - name: Alex Bortolotti
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+    - name: Koppany Encz
+      affiliation: Università della Svizzera italiana, Dalle Molle Institute of Artificial Intelligence - USI, SUPSI
+    - name: Stefano Huber
+      affiliation: Università della Svizzera italiana, Dalle Molle Institute of Artificial Intelligence - USI, SUPSI
+    - name: Alessandro Minoli
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+    - name: Marilena Palomba
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+    - name: Tullio Villa
+      affiliation: Scuola Universitaria Professionale della Svizzera italiana, Dalle Molle Institute of Artificial
+        Intelligence - USI, SUPSI
+  committees_note: The committees comprise the EUROYoung board and members of the [OC Group](https://oc.idsia.ch/)
+    and of the [Intelligent Systems group](https://www.supsi.ch/en/web/idsia/intelligent-control-for-networked-systems)
+    at IDSIA USI - SUPSI.
+  city_photos:
+  - src: /assets/images/lugano26/lugano2.jpg
+    alt: Lake Lugano and Monte San Salvatore
+  - src: /assets/images/lugano26/lugano3.jpg
+    alt: The lakefront with snow-capped mountains
+  - src: /assets/images/lugano26/lugano4.jpg
+    alt: A lakeside village on Lake Lugano
+  sponsor_groups:
+  - name: Industrial partners
+    logos:
+    - src: /assets/images/lugano26/hexaly-orange.png
+      alt: Hexaly
+      url: https://www.hexaly.com/
+    - src: /assets/images/lugano26/Logo_Duferco.svg
+      alt: Duferco
+      url: https://www.duferco.com/
+    - src: /assets/images/lugano26/webgraphmoseklogocolor.png
+      alt: MOSEK
+      url: https://www.mosek.com/
+  - name: Academic partners
+    logos:
+    - src: /assets/images/EURO.png
+      alt: EURO
+    - src: /assets/images/lugano26/Logo_IDSIA_color_EN.png
+      alt: IDSIA USI - SUPSI
+    - src: /assets/images/lugano26/press-logo-statico-usi-orizzontale-web.svg
+      alt: USI Università della Svizzera italiana
+    - src: /assets/images/lugano26/supsi.png
+      alt: SUPSI
+    - src: /assets/images/lugano26/SVOR_nobg.png
+      alt: SVOR, Swiss Operations Research Society
+    - src: /assets/images/lugano26/SNF_logo_standard_web_color_pos_e.png
+      alt: Swiss National Science Foundation
+- id: munich-2027
+  number: 7
+  kind: workshop
+  title: 7th EUROYoung Workshop
+  city: Munich
+  country: Germany
+  lat: 48.1374
+  lon: 11.5755
+  start: '2027-10-01'
+  when: Autumn 2027
+  upcoming: true
+  summary: 'Our next workshop will be in Munich in autumn 2027. Dates, speakers and the call for abstracts are coming
+    soon: join the forum to receive them first.'

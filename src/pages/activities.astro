@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Activity from '../components/Activity.astro';
+import { activities } from '../lib/data';
+const upcoming = activities.filter((a) => a.upcoming);
+const past = activities.filter((a) => !a.upcoming);
+---
+<Base title="Activities" description="Panels and sessions organised by EUROYoung at its workshops and at the EURO conferences.">
+  <header class="page-head">
+    <p class="eyebrow">Activities</p>
+    <h1>Panels and sessions for early-career researchers</h1>
+    <p>Besides the workshops, EUROYoung organises panels at the EURO conferences and at its own events: honest conversations with experienced researchers about careers, funding, communication and the unexpected.</p>
+  </header>
+  {upcoming.length > 0 && (
+    <section class="section" style="margin-top:0" aria-labelledby="up-h">
+      <div class="section-head"><h2 id="up-h">Upcoming</h2></div>
+      {upcoming.map((a) => <Activity a={a} />)}
+    </section>
+  )}
+  <section class="section" aria-labelledby="past-h">
+    <div class="section-head"><h2 id="past-h">Past activities</h2></div>
+    {past.map((a) => <Activity a={a} />)}
+  </section>
+</Base>

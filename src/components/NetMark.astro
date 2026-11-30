@@ -1,0 +1,21 @@
+---
+// Logo motif: a tiny network. Young researchers (cyan) linked to each other and to a
+// workshop (gold ring), the same language as the animated map on the home page.
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 28, class: cls } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+  <g fill="none" stroke-linecap="round">
+    <path d="M6 9 L16 16 M26 7 L16 16 M8 25 L16 16 M25 24 L16 16" stroke="var(--accent)" stroke-width="1.6" opacity="0.8" />
+    <path d="M6 9 Q14 4 26 7 M8 25 Q16 29 25 24" stroke="#1ec8f0" stroke-width="1.3" stroke-dasharray="2 2" opacity="0.9" />
+    <circle cx="16" cy="16" r="5" stroke="#e7a52b" stroke-width="2" />
+  </g>
+  <g fill="var(--accent)">
+    <circle cx="6" cy="9" r="2.4" /><circle cx="26" cy="7" r="2.4" />
+    <circle cx="8" cy="25" r="2.4" /><circle cx="25" cy="24" r="2.4" />
+  </g>
+  <circle cx="16" cy="16" r="2.2" fill="#e7a52b" />
+</svg>

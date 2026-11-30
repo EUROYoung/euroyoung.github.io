@@ -1,0 +1,39 @@
+# Opportunities for early-stage OR researchers. Put open calls in "open" (newest first);
+# move them to "past" when they expire.
+open: []
+
+past:
+  - year: 2026
+    items:
+      - type: Summer school
+        title: PhD Summer Academy at Zaragoza Logistics Center
+        where: Zaragoza, Spain
+        when: 1–11 June 2026
+        summary: Two-week programme for PhD students at ZLC (affiliated with MIT and the University of Zaragoza) with courses on freight transport, data-driven optimization, supply chain network design and humanitarian logistics.
+        url: https://www.zlc.edu.es/education/phd-summer-academy/
+      - type: Courses
+        title: NATCOR courses on Convex Optimization and on Optimization Under Uncertainty
+        where: Edinburgh, United Kingdom
+        when: 8–12 and 15–19 June 2026
+        summary: Two back-to-back full-week courses mainly for PhD students in OR and related areas, right after the SIAM Conference on Optimization in Edinburgh.
+        url: https://www.natcor.ac.uk/courses/
+      - type: PhD school
+        title: PhD School on Robust Optimization (ROSCHOOL26)
+        where: IGESA, Porquerolles, France
+        when: 7–11 September 2026
+        summary: Static, adjustable, combinatorial and distributionally robust optimization. About 800 € for four nights, all inclusive. Applications by CV to poss@lirmm.fr.
+        url: https://ro2026.sciencesconf.org/?lang=en
+      - type: PhD position
+        title: PhD in Operations Research for tax system optimization
+        where: Amsterdam Business School, University of Amsterdam, The Netherlands
+        summary: Optimization methods for transparent and effective tax systems, with possible research visits to MIT and LBS. Contact Dick den Hertog.
+        url: https://werkenbij.uva.nl/en/vacancies/phd-position-in-operations-research-innovative-mathematical-methods-for-tax-system-optimization-netherlands-14851
+      - type: Postdoc
+        title: 1-year postdoc on fairness and social well-being in optimisation models
+        where: Universitat Pompeu Fabra, Barcelona, Spain
+        summary: Fairness in public resource allocation and workers' well-being in service optimisation models, in the group of Alberto Santini. No teaching duties.
+        url: https://santini.in/academic/postdoc-position
+      - type: Tenure track
+        title: Position in Operations Research and AI
+        where: TU Munich, Germany
+        url: /assets/temporaryfiles/ORAI_TT.pdf

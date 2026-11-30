@@ -1,0 +1,33 @@
+---
+// Photo grid. Shows the first `show` photos and the rest behind "View all".
+import { url } from '../lib/data';
+interface Props {
+  photos: { src: string; alt?: string }[];
+  show?: number;
+  captions?: boolean;
+}
+const { photos, show = 8, captions = false } = Astro.props;
+const first = photos.slice(0, show);
+const rest = photos.slice(show);
+---
+<div class="gallery">
+  {first.map((p) => (
+    <a href={url(p.src)}>
+      <img src={url(p.src)} alt={p.alt || ''} loading="lazy" decoding="async" />
+      {captions && p.alt && <figcaption>{p.alt}</figcaption>}
+    </a>
+  ))}
+</div>
+{rest.length > 0 && (
+  <details class="gallery-more">
+    <summary>View all {photos.length} photos</summary>
+    <div class="gallery">
+      {rest.map((p) => (
+        <a href={url(p.src)}>
+          <img src={url(p.src)} alt={p.alt || ''} loading="lazy" decoding="async" />
+          {captions && p.alt && <figcaption>{p.alt}</figcaption>}
+        </a>
+      ))}
+    </div>
+  </details>
+)}

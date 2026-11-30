@@ -1,0 +1,133 @@
+# Sessions and panels organised by EUROYoung, newest first.
+# speakers: people on the panel; chairs: who moderated it. A missing photo shows initials.
+- id: euro-2027-athens
+  title: 'Navigating the Unexpected: Managing Disruptions Throughout Your Academic Career'
+  kind: Panel session
+  event: EURO 2027 · 35th European Conference on Operational Research
+  place: University of West Attica, Athens, Greece
+  start: '2027-07-11'
+  end: '2027-07-14'
+  upcoming: true
+  url: https://euro2027athens.gr/
+  abstract:
+    - >-
+      An academic career rarely follows a predictable, linear path. From unprecedented global events
+      like the COVID-19 lockdowns to the rapid rise of Generative AI, the ability to pivot and adapt has
+      become as essential as technical expertise. Beyond external disruptions, early-career researchers
+      routinely face significant operational challenges: how do you manage and finalize remaining PhD
+      papers while transitioning into a demanding postdoc role? How do you react when you discover a
+      freshly published paper that closely overlaps with work you were just about to submit?
+    - >-
+      This panel session brings together researchers at different stages to share practical
+      experiences, strategies, and lessons learned when dealing with academic disruptions.
+  speakers_note: Speakers to be announced.
+
+- id: lugano-2026-grants
+  title: 'After the PhD: Successfully Writing a Grant'
+  kind: Panel session
+  event: 6th EUROYoung Workshop
+  workshop: lugano-2026
+  place: USI - SUPSI East Campus, Lugano, Switzerland
+  start: '2026-10-15'
+  time: '17:40 – 18:20'
+  # Draft abstract written for the new website: to be checked by the organisers.
+  abstract:
+    - >-
+      Applying for your own funding is often the first big step after the PhD, and one that few
+      doctoral programmes prepare you for. In this panel, researchers from academia and industry share
+      how they found the right calls, shaped a project idea into a convincing proposal and dealt with
+      rejections and resubmissions, from early-career fellowships to large collaborative and industry
+      projects.
+    - >-
+      The discussion is open to questions from the audience, so bring the doubts you have about your
+      next application.
+  chairs: [Saverio Basso, Eleonora Vercesi, Luis Felipe Vargas]
+  speakers:
+    - name: Alberto Ceselli
+      affiliation: 'Department of Informatics "Giovanni Degli Antoni", University of Milan, Italy'
+      photo: /assets/images/lugano26/ACeselli.JPG
+    - name: Daniel Kuhn
+      affiliation: College of Management of Technology, Chair of Risk Analytics and Optimization, EPFL, Switzerland
+      photo: /assets/images/lugano26/DKhun.jpg
+    - name: Monique Laurent
+      affiliation: Centrum Wiskunde & Informatica, and Tilburg University, Netherlands
+      photo: /assets/images/lugano26/MLaurent.jpeg
+    - name: Alessio Trivella
+      affiliation: Duferco Innovation, Lugano, Switzerland
+
+- id: naples-2025-careers
+  title: Challenges and Decisions that Shape Academic Careers in Operational Research
+  kind: Panel session
+  event: 5th EUROYoung Workshop
+  workshop: naples-2025
+  place: University of Naples Federico II, Italy
+  start: '2025-10-17'
+  time: '14:30 – 15:30'
+  abstract:
+    - >-
+      The development of a career in Operational Research, whether in academia, industry, or the public
+      sector, entails a series of complex decisions, evolving challenges, and formative experiences.
+      Understanding these processes is crucial for supporting the next generation of researchers and
+      practitioners in navigating the dynamic landscape of the field. This panel brings together the
+      conference's plenary speakers for a reflective dialogue with early-career participants, exploring
+      the milestones, turning points, and lessons that have shaped their professional journeys.
+    - >-
+      Through discussion of their experiences across different sectors, panelists will address the
+      interplay between research, application, and impact in Operational Research, highlighting the
+      skills, strategies, and values that sustain a meaningful career. The conversation will also
+      consider how individual decisions intersect with broader structural and societal factors
+      influencing the profession today.
+    - >-
+      By fostering interaction between established experts and emerging professionals, this session
+      enhances the conference's commitment to mentorship, professional development, and community
+      building. It aims to inspire reflection on the multiple pathways available within Operational
+      Research and to strengthen the connection between academic inquiry and real-world problem
+      solving.
+  speakers:
+    - name: Maurizio Boccia
+      affiliation: University of Naples Federico II, Italy
+      photo: /assets/images/MBoccia2.jpeg
+    - name: Dolores Romero Morales
+      affiliation: Copenhagen Business School, Denmark
+      photo: /assets/images/DoloresRomeroMorales2.jpg
+    - name: Martin Schmidt
+      affiliation: Trier University, Germany
+      photo: /assets/images/MartinSchmidt2.jpg
+    - name: M. Grazia Speranza
+      affiliation: University of Brescia, Italy
+      photo: /assets/images/MGrazia2.jpg
+
+- id: euro-2025-leeds
+  title: 'Communicating Operations Research: Strategies for Engaging Stakeholders, Academics, and the Public'
+  kind: Panel session
+  event: EURO 2025 · 34th European Conference on Operational Research
+  place: University of Leeds, United Kingdom
+  start: '2025-06-22'
+  end: '2025-06-25'
+  partners: Organised with the Early Career Researchers (ECR) network of the UK Operational Research Society
+  abstract:
+    - >-
+      Effective communication is essential for maximizing the impact of Operations Research (OR),
+      whether in academia, industry, or public discourse. This panel session, organized by the EURO
+      Young Forum and the Early Career Researchers (ECR) network of the UK Operational Research Society,
+      brings together distinguished experts to discuss best practices for conveying OR insights to
+      different audiences.
+    - >-
+      The panelists share their perspectives on effectively presenting OR research in journal articles,
+      engaging with industry stakeholders, and raising awareness among the general public.
+    - >-
+      Following the panel discussion, an interactive Q&A session gives attendees the opportunity to
+      engage with the speakers, exchange ideas, and explore challenges in OR communication. The session
+      aims to foster a productive discussion on improving the visibility and accessibility of OR,
+      equipping researchers with valuable strategies to enhance their communication skills.
+  speakers:
+    - name: Vanesa Guerrero
+      affiliation: Universidad Carlos III de Madrid, Spain
+    - name: Francisco Saldanha-da-Gama
+      affiliation: University of Sheffield, United Kingdom
+    - name: M. Grazia Speranza
+      affiliation: University of Brescia, Italy
+      photo: /assets/images/MGrazia2.jpg
+    - name: Anand Subramanian
+      affiliation: Universidade Federal da Paraíba, Brazil
+  photos: EURO2025

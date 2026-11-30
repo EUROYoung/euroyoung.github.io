@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, url, countries, pastWorkshops, board } from '../lib/data';
+const first = pastWorkshops[0];
+---
+<Base title="About us" description="Who we are: EUROYoung is the EURO Forum for early-stage researchers in Operational Research.">
+  <header class="page-head">
+    <p class="eyebrow">About us</p>
+    <h1>A forum of EURO for young Operational Researchers</h1>
+    <p>
+      EUROYoung is a Forum of <a href={site.euro_url} rel="noopener">EURO</a>, the Association of European
+      Operational Research Societies. We provide training, dissemination and networking opportunities to young
+      Operational Researchers, in academia and in industry.
+    </p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="obj-h">
+    <div class="section-head"><h2 id="obj-h">Our objectives</h2></div>
+    <div class="aims">
+      <div class="aim"><span class="ic"><Icon name="handshake" /></span><h3>Collaboration</h3><p>Fostering collaboration among students and early-career researchers in OR.</p></div>
+      <div class="aim"><span class="ic"><Icon name="cap" /></span><h3>Training</h3><p>Giving young OR scholars and practitioners the tools to advance their careers, mainly through training.</p></div>
+      <div class="aim"><span class="ic"><Icon name="globe" /></span><h3>Networks</h3><p>Creating networks among young researchers and with senior leaders in OR.</p></div>
+      <div class="aim"><span class="ic"><Icon name="briefcase" /></span><h3>Careers</h3><p>Connecting demand and offer in the OR job market, in academia and industry.</p></div>
+    </div>
+  </section>
+
+  <section class="section two-col" aria-label="Membership and history">
+    <div id="join">
+      <h2>Become a member</h2>
+      <p>
+        All members of the <a href={site.member_societies_url} rel="noopener">EURO national societies</a> are welcome.
+        To stay true to our name, we encourage the participation of young researchers (up to 35 years old) and of
+        anyone who is “young to OR”: recent graduates, PhD students and early-career postdocs, whatever their age.
+      </p>
+      <p>Membership is free. Fill in the form to hear about our activities and career opportunities. To stop being a member, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p><a class="btn btn-primary" href={site.join_form} rel="noopener">Join EUROYoung <Icon name="arrow" /></a></p>
+    </div>
+    <div>
+      <h2>Our story</h2>
+      <p>
+        EUROYoung was founded by <a href={board.founder?.url} rel="noopener">{board.founder?.name}</a>, who led it until 2024.
+        The first EUROYoung Workshop took place in <a href={url(`workshops/${first.id}/`)}>{first.city} in {first.start.slice(0, 4)}</a>;
+        since then the forum has organised {pastWorkshops.length} workshops and PhD schools, and panels at the EURO conferences.
+        Today the forum is run by a <a href={url('board/')}>board</a> of early-career researchers.
+      </p>
+      <p>
+        We endorse the <a href={site.wisdom_url} rel="noopener">EURO WISDOM Forum</a> objectives to support, empower and
+        encourage the participation of all genders in OR.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="c-h">
+    <div class="section-head"><h2 id="c-h">EURO member societies</h2><span class="more">{countries.length} countries</span></div>
+    <p class="lead" style="margin-top:-.25rem">EUROYoung is open to members of the national OR societies of these countries, the same ones highlighted on the map of the home page.</p>
+    <ul class="country-chips">{countries.map((c) => <li>{c.name}</li>)}</ul>
+  </section>
+
+  <section class="section" aria-labelledby="ct-h">
+    <div class="section-head"><h2 id="ct-h">Contact</h2></div>
+    <p>Write to <a href={`mailto:${site.email}`}>{site.email}</a>, or follow us on <a href={site.links.x} rel="noopener">X</a> and <a href={site.links.bluesky} rel="noopener">Bluesky</a>.</p>
+  </section>
+</Base>

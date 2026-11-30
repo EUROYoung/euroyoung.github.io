@@ -1,0 +1,25 @@
+---
+import WorkshopCover from './WorkshopCover.astro';
+import Face from './Face.astro';
+import { url, workshopWhen, type Workshop } from '../lib/data';
+interface Props {
+  w: Workshop;
+}
+const { w } = Astro.props;
+const people = w.plenaries || [];
+---
+<a class:list={['ws-card', { 'is-next': w.upcoming }]} href={url(`workshops/${w.id}/`)}>
+  <WorkshopCover w={w} />
+  <div class="ws-body">
+    <span class="ws-when">{workshopWhen(w)}</span>
+    <h3>{w.title}{w.subtitle && <> · {w.subtitle}</>}</h3>
+    {people.length > 0 ? (
+      <div class="ws-speakers">
+        <span class="avatars">{people.slice(0, 5).map((p) => <Face name={p.name} photo={p.photo} class="av" size={40} />)}</span>
+        <span class="label">{people.length} {w.kind === 'school' ? 'teachers' : 'plenary speakers'}</span>
+      </div>
+    ) : (
+      <p>{w.upcoming ? 'Speakers to be announced' : ''}</p>
+    )}
+  </div>
+</a>

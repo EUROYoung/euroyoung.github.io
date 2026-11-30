@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkshopCover from '../../components/WorkshopCover.astro';
+import Plenaries from '../../components/Plenaries.astro';
+import Icon from '../../components/Icon.astro';
+import { site, url, workshops, workshopWhen, ordinal } from '../../lib/data';
+
+const list = [...workshops].reverse();
+const speakers = workshops.reduce((n, w) => n + (w.plenaries?.length || 0), 0);
+const held = workshops.filter((w) => !w.upcoming).length;
+---
+<Base title="Workshops" description="All EUROYoung workshops and PhD schools since 2019, with their plenary speakers, programmes and photos.">
+  <header class="page-head">
+    <p class="eyebrow">Workshops &amp; PhD schools</p>
+    <h1>Every edition, every plenary speaker</h1>
+    <p>
+      The EUROYoung workshops are the main events of the forum: {held} editions since 2019, {speakers} plenary
+      speakers, and young researchers from all over Europe presenting their work to each other.
+    </p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="why-h">
+    <h2 id="why-h" class="sr-only">Why we organise them</h2>
+    <div class="aims">
+      <div class="aim"><span class="ic"><Icon name="handshake" /></span><h3>Bond</h3><p>Connect researchers at a delicate stage of their career, the faculty and practitioners of tomorrow.</p></div>
+      <div class="aim"><span class="ic"><Icon name="users" /></span><h3>Peer education</h3><p>Young researchers teach their colleagues something unique they have learnt.</p></div>
+      <div class="aim"><span class="ic"><Icon name="cap" /></span><h3>Senior insight</h3><p>Leading researchers share knowledge and career experience with the new generation.</p></div>
+      <div class="aim"><span class="ic"><Icon name="spark" /></span><h3>Affordable</h3><p>Close to zero cost, to present work, learn and network, and to promote <a href={site.euro_url} rel="noopener">EURO</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ed-h">
+    <div class="section-head"><h2 id="ed-h">Editions</h2></div>
+    <ol class="editions">
+      {list.map((w) => (
+        <li class:list={['edition', { 'is-next': w.upcoming }]} id={w.id}>
+          <span class="edition-dot">{w.number}</span>
+          <div class="edition-card">
+            <a href={url(`workshops/${w.id}/`)} tabindex="-1" aria-hidden="true"><WorkshopCover w={w} /></a>
+            <div class="edition-main">
+              <h3><a href={url(`workshops/${w.id}/`)}>{w.title}{w.subtitle && <> · {w.subtitle}</>}</a></h3>
+              <p class="edition-meta"><strong>{workshopWhen(w)}</strong> · {w.city}, {w.country}{w.venue && <> · {w.venue}</>}</p>
+              <p>{w.summary}</p>
+              {w.plenaries && w.plenaries.length > 0 && (
+                <>
+                  <p class="kicker" style="margin:0 0 .5rem">{w.plenaries_label || 'Plenary speakers'}</p>
+                  <Plenaries people={w.plenaries} id={w.id} compact />
+                </>
+              )}
+              <p style="margin:1rem 0 0"><a class="more" href={url(`workshops/${w.id}/`)}>{w.upcoming ? 'About the next edition' : 'Programme, speakers and photos'} →</a></p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="join-band" aria-labelledby="host-h">
+    <div>
+      <h2 id="host-h">Would you like to host a EUROYoung workshop?</h2>
+      <p>If your research group would like to host a future edition, write to us: we are happy to tell you how the previous ones were organised.</p>
+    </div>
+    <a class="btn btn-primary" href={`mailto:${site.email}?subject=Hosting%20a%20EUROYoung%20workshop`}>Write to us</a>
+  </section>
+</Base>

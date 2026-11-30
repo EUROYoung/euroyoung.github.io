@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Face from '../components/Face.astro';
+import Icon from '../components/Icon.astro';
+import { url, workshops } from '../lib/data';
+const withSlides = workshops
+  .filter((w) => w.plenaries?.some((p) => p.slides))
+  .reverse()
+  .map((w) => ({ w, people: w.plenaries!.filter((p) => p.slides) }));
+---
+<Base title="Resources" description="Slides of the plenary talks, the abstract template and the guidelines of the EUROYoung workshops.">
+  <header class="page-head">
+    <p class="eyebrow">Resources</p>
+    <h1>Slides, templates and guidelines</h1>
+    <p>Material from the plenary talks of our workshops, and what you need to take part in the next one.</p>
+  </header>
+
+  <section class="section" style="margin-top:0" aria-labelledby="sl-h">
+    <div class="section-head"><h2 id="sl-h">Slides of the plenary talks</h2></div>
+    {withSlides.map(({ w, people }) => (
+      <>
+        <h3><a href={url(`workshops/${w.id}/`)}>{w.title} · {w.city} {w.start.slice(0, 4)}</a></h3>
+        <div class="panelists" style="margin-bottom:1.5rem">
+          {people.map((p) => (
+            <a class="panelist card" href={url(p.slides!)} style="text-decoration:none;color:inherit;padding:.8rem">
+              <Face name={p.name} photo={p.photo} />
+              <div><div class="panelist-name">{p.name}</div><div class="panelist-aff">{p.title}</div><span class="chip-btn" style="display:inline-block;margin-top:.35rem">PDF</span></div>
+            </a>
+          ))}
+        </div>
+      </>
+    ))}
+  </section>
+
+  <section class="section two-col" aria-label="Abstracts">
+    <div>
+      <h2>Abstract template</h2>
+      <p>Participants of the workshops submit a one-page abstract written with the EUROYoung LaTeX template: abstract, references and a short bio of the speaker must fit in a single page. Do not modify the format of the template.</p>
+      <p><a class="btn btn-ghost" href={url('/assets/pdffiles/template.zip')} download><Icon name="file" /> LaTeX template (.zip)</a></p>
+    </div>
+    <div>
+      <h2>How selection works</h2>
+      <p>Each participant presents one abstract, reviewed by the scientific committee. Places are limited: if applications exceed them, selection is first-come, first-served while ensuring that researchers from different countries are represented. Priority goes to early-career researchers at institutions in EURO countries.</p>
+      <p>To keep the fee as low as possible, selected participants confirm their place by paying the fee within the deadline given in the acceptance email; otherwise the place goes to another candidate. Please submit only if you are sure you can attend.</p>
+    </div>
+  </section>
+</Base>

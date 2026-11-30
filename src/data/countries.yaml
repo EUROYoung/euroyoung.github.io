@@ -1,0 +1,33 @@
+# Countries with a EURO member society (euro-online.org, "Current member societies").
+# id = ISO 3166-1 numeric code (matches the world map); lat/lon = the point drawn on the home map.
+- { name: Austria, id: '040', lat: 48.21, lon: 16.37 }
+- { name: Belarus, id: '112', lat: 53.90, lon: 27.56 }
+- { name: Belgium, id: '056', lat: 50.85, lon: 4.35 }
+- { name: Croatia, id: '191', lat: 45.82, lon: 15.98 }
+- { name: Czech Republic, id: '203', lat: 50.08, lon: 14.44 }
+- { name: Denmark, id: '208', lat: 55.68, lon: 12.57 }
+- { name: Estonia, id: '233', lat: 59.44, lon: 24.75 }
+- { name: Finland, id: '246', lat: 60.17, lon: 24.94 }
+- { name: France, id: '250', lat: 48.86, lon: 2.35 }
+- { name: Germany, id: '276', lat: 52.52, lon: 13.40 }
+- { name: Greece, id: '300', lat: 37.98, lon: 23.73 }
+- { name: Hungary, id: '348', lat: 47.50, lon: 19.04 }
+- { name: Iceland, id: '352', lat: 64.15, lon: -21.94 }
+- { name: Ireland, id: '372', lat: 53.35, lon: -6.26 }
+- { name: Israel, id: '376', lat: 32.09, lon: 34.78 }
+- { name: Italy, id: '380', lat: 41.90, lon: 12.50 }
+- { name: Lithuania, id: '440', lat: 54.69, lon: 25.28 }
+- { name: Netherlands, id: '528', lat: 52.37, lon: 4.90 }
+- { name: Norway, id: '578', lat: 59.91, lon: 10.75 }
+- { name: Poland, id: '616', lat: 52.23, lon: 21.01 }
+- { name: Portugal, id: '620', lat: 38.72, lon: -9.14 }
+- { name: Serbia, id: '688', lat: 44.79, lon: 20.45 }
+- { name: Slovakia, id: '703', lat: 48.15, lon: 17.11 }
+- { name: Slovenia, id: '705', lat: 46.06, lon: 14.51 }
+- { name: South Africa, id: '710', lat: -25.75, lon: 28.19 }
+- { name: Spain, id: '724', lat: 40.42, lon: -3.70 }
+- { name: Sweden, id: '752', lat: 59.33, lon: 18.07 }
+- { name: Switzerland, id: '756', lat: 46.95, lon: 7.45 }
+- { name: Tunisia, id: '788', lat: 36.81, lon: 10.18 }
+- { name: Turkey, id: '792', lat: 39.93, lon: 32.86 }
+- { name: United Kingdom, id: '826', lat: 51.51, lon: -0.13 }

@@ -1,0 +1,16 @@
+---
+// A YouTube video that loads only when clicked (the poster image comes from YouTube).
+import Icon from './Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<div class="video">
+  <a class="video-poster" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} aria-label={`Play video: ${title}`}
+     style={`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`}>
+    <span><Icon name="play" /></span>
+    <small>{title}</small>
+  </a>
+</div>
