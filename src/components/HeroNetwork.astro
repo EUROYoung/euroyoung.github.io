@@ -3,8 +3,9 @@
 //
 // - The countries with a EURO member society are highlighted (map drawn at build time,
 //   see src/lib/europe.ts).
-// - Cyan points are young researchers. Links appear and fade between them: the network
-//   that the forum builds, mostly between neighbours, sometimes across Europe.
+// - Cyan points are young researchers. Faint links appear and fade between them: the network
+//   that the forum builds, mostly between neighbours. They have no moving sparks: every bright
+//   moving trail goes to the workshop city in the spotlight.
 // - The workshop cities light up one after the other in chronological order: participants
 //   leave from different countries (their node pulses and glows), travel to the city as a
 //   spark with a fading trail, and each arrival makes the city ring and glow brighter. The
@@ -153,9 +154,11 @@ const payload = {
         usedCountry.add(o.c);
         trips.push({
           from: o.i, city: k, arrived: false,
-          t0: now + 0.15 + (n / tripsPerCity()) * 2.0 + rand() * 0.3,
-          dur: 1.1 + o.d / 520 + rand() * 0.3,
-          bend: (rand() < 0.5 ? -1 : 1) * (0.1 + rand() * 0.14),
+          // All trips leave within 1.6 s and land within about 3.7 s, well before the next
+          // city lights up (PHASE), so every trail always points to the city in the spotlight.
+          t0: now + 0.1 + (n / tripsPerCity()) * 1.4 + rand() * 0.15,
+          dur: 1.0 + o.d / 700 + rand() * 0.2,
+          bend: (rand() < 0.5 ? -1 : 1) * (0.06 + rand() * 0.1),
         });
       }
       arrivals[k] = 0;
@@ -215,16 +218,13 @@ const payload = {
         if (u < 0) continue;
         const A = people[L.a], B = people[L.b];
         const { cx, cy } = curve(A.x, A.y, B.x, B.y, L.bend);
-        const al = env(u);
-        const grow = Math.min(1, u / 0.35);
-        ctx!.strokeStyle = `rgba(${CYAN},${0.26 * al})`;
-        partial(A.x, A.y, cx, cy, B.x, B.y, 0, grow);
-        if (grow < 1 && !still) {
-          const p = pointOn(A.x, A.y, cx, cy, B.x, B.y, grow);
-          glowDot(X(p.x), Y(p.y), 5, CYAN, 0.6 * al);
-        }
-        light(L.a, al);
-        if (grow >= 1 || still) light(L.b, al);
+        // Background network: a soft line that fades in and out, with no moving spark,
+        // so that the only bright, moving trails are the trips to the city in the spotlight.
+        const al = env(u, 0.3, 0.35);
+        ctx!.strokeStyle = `rgba(${BLUE},${0.13 * al})`;
+        partial(A.x, A.y, cx, cy, B.x, B.y, 0, 1);
+        light(L.a, 0.3 * al);
+        light(L.b, 0.3 * al);
       }
 
       // Gold route through the editions so far.
