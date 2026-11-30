@@ -8,7 +8,6 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import '../styles/euroyoung.css';
 import Icon from '../components/Icon.astro';
-import NetMark from '../components/NetMark.astro';
 import { site, url, nextWorkshop } from '../lib/data';
 
 interface Props {
@@ -83,9 +82,8 @@ const year = new Date().getFullYear();
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={url('')} aria-label="EUROYoung, home">
-          <NetMark />
-          <span class="wordmark"><span class="wm-b">EUR</span><span class="wm-c">OY</span><span class="wm-b">oung</span></span>
-          <span class="brand-sub">Forum</span>
+          <img class="logo-light" src={url('/assets/images/brand/euroyoung-wordmark.png')} alt="EUROYoung" width="640" height="121" />
+          <img class="logo-dark" src={url('/assets/images/brand/euroyoung-wordmark-dark.png')} alt="" aria-hidden="true" width="640" height="121" />
         </a>
         <nav class="nav" id="site-nav" aria-label="Main">
           <ul>
@@ -118,9 +116,9 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="brand" href={url('')} style="margin:0">
-              <NetMark size={24} />
-              <span class="wordmark"><span class="wm-b">EUR</span><span class="wm-c">OY</span><span class="wm-b">oung</span></span>
+            <a class="brand foot-logo" href={url('')} aria-label="EUROYoung, home">
+              <img class="logo-light" src={url('/assets/images/brand/euroyoung-logo.png')} alt="EUROYoung, for early-stage O.R. researchers" width="900" height="180" loading="lazy" />
+              <img class="logo-dark" src={url('/assets/images/brand/euroyoung-logo-dark.png')} alt="" aria-hidden="true" width="900" height="180" loading="lazy" />
             </a>
             <p>{site.tagline}.</p>
             <a class="foot-euro" href={site.euro_url} rel="noopener">

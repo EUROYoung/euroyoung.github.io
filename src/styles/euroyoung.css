@@ -3,7 +3,20 @@
    andreamancuso.eu: tokens, header, footer, stats, cards, reveal).
    ================================================================== */
 
-/* ------------------------------------------------------------------ wordmark */
+/* ------------------------------------------------------------------ official logo */
+.brand { gap: 0; }
+.brand img { height: 26px; width: auto; display: block; }
+.brand .logo-dark { display: none; }
+:root[data-theme='dark'] .brand .logo-light { display: none; }
+:root[data-theme='dark'] .brand .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand .logo-light { display: none; }
+  :root:not([data-theme]) .brand .logo-dark { display: block; }
+}
+.foot-logo img { height: auto; width: 15rem; max-width: 100%; }
+@media (max-width: 520px) { .site-header .brand img { height: 22px; } }
+
+/* ------------------------------------------------------------------ wordmark (text version) */
 .wordmark {
   font-family: var(--font-sans);
   font-weight: 600;

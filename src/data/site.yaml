@@ -17,8 +17,7 @@ links:
   github: https://github.com/EUROYoung
 # Key numbers on the home page. "auto" values are computed from the data files.
 stats:
-  - value: 90
-    suffix: '+'
+  - value: 243
     label: Members
   - value: 15
     suffix: '+'
