@@ -1,0 +1,43 @@
+/* Styles for the Munich 2027 workshop page only (classes start with my27-) */
+.my27 { --navy:#0f2c4f; --blue:#1b6ac9; --sky:#e8f1fb; --sun:#f2a541; --ink:#1d2b3a; --muted:#5b6b7c; color:var(--ink); }
+.my27 h2.my27-h { font-size:1.6em; color:var(--navy); margin:2.2em 0 .8em; padding-bottom:.3em; border-bottom:3px solid var(--sun); display:inline-block; }
+.my27-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.4em .6em; margin:0 0 2em; }
+.my27-nav a { text-decoration:none; color:var(--navy); background:var(--sky); padding:.35em .9em; border-radius:999px; font-size:.85em; font-weight:600; }
+.my27-nav a:hover { background:var(--blue); color:#fff; }
+.my27-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1em; margin:1em 0 2em; }
+.my27-fact { background:#fff; border:1px solid #dbe5f0; border-top:5px solid var(--blue); border-radius:12px; padding:1.1em 1.2em; box-shadow:0 4px 14px rgba(15,44,79,.06); }
+.my27-fact .k { font-size:.75em; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; }
+.my27-fact .v { font-size:1.15em; font-weight:700; color:var(--navy); margin-top:.25em; line-height:1.3; }
+.my27-fact .s { font-size:.85em; color:var(--muted); margin-top:.2em; }
+.my27-lead { font-size:1.08em; line-height:1.7; }
+.my27-timeline { list-style:none; margin:1em 0; padding:0; border-left:3px solid var(--sky); }
+.my27-timeline li { position:relative; padding:.5em 0 .9em 1.4em; margin:0; }
+.my27-timeline li::before { content:""; position:absolute; left:-9px; top:.85em; width:15px; height:15px; border-radius:50%; background:#fff; border:3px solid var(--blue); }
+.my27-timeline li.big::before { background:var(--sun); border-color:var(--sun); }
+.my27-timeline .when { font-weight:700; color:var(--navy); display:block; }
+.my27-timeline .what { color:var(--muted); font-size:.95em; }
+.my27-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1em; margin:1em 0; }
+.my27-card { background:var(--sky); border-radius:12px; padding:1.1em 1.2em; }
+.my27-card h3 { margin:0 0 .4em; font-size:1em; color:var(--navy); }
+.my27-card p, .my27-card li { font-size:.9em; margin:.2em 0; color:var(--ink); }
+.my27-card ul { margin:.3em 0 0 1.1em; padding:0; }
+.my27-speaker { text-align:center; background:#fff; border:1px dashed #b9cbe0; border-radius:12px; padding:1.4em 1em; }
+.my27-speaker .avatar { width:84px; height:84px; border-radius:50%; margin:0 auto .7em; background:linear-gradient(135deg,#cfe0f3,#f8dcae); display:flex; align-items:center; justify-content:center; font-size:1.6em; color:var(--navy); font-weight:700; }
+.my27-speaker .n { font-weight:700; color:var(--navy); }
+.my27-speaker .a { font-size:.85em; color:var(--muted); }
+.my27-people { columns:2 280px; column-gap:2em; font-size:.95em; }
+.my27-people p { margin:.15em 0; break-inside:avoid; }
+.my27-people em { color:var(--muted); }
+.my27-cta { background:linear-gradient(120deg,var(--navy),var(--blue)); color:#fff; border-radius:16px; padding:1.6em 1.8em; margin:2.5em 0 1em; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1em; }
+.my27-cta h3 { color:#fff; margin:0 0 .2em; }
+.my27-cta p { margin:0; color:#dbe8f7; }
+.my27-cta a.btn-mail { background:var(--sun); color:var(--navy); font-weight:700; padding:.6em 1.2em; border-radius:999px; text-decoration:none; white-space:nowrap; }
+.my27 .nowrap { white-space:nowrap; }
+.my27-badge { display:inline-block; background:#fff4e0; color:#8a4b00; font-size:.75em; font-weight:700; padding:.15em .6em; border-radius:999px; margin-left:.4em; vertical-align:middle; }
+/* Page-wide tweaks: this stylesheet is loaded only by the Munich 2027 page */
+body { background:#fbfaf7; }
+.masthead { background:#fff; border-bottom:1px solid #e6edf5; }
+.page__footer { background:#0f2c4f; color:#cfdcea; }
+.layout--single #main { max-width:1100px; margin:0 auto; padding:0 1.5em; }
+.layout--single #main .page { float:none; width:100%; padding:0; margin:0; }
+.layout--single #main .page__inner-wrap { margin-top:2em; }
