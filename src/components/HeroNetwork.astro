@@ -6,8 +6,11 @@
 // - Cyan points are young researchers. Links appear and fade between them: the network
 //   that the forum builds, mostly between neighbours, sometimes across Europe.
 // - The workshop cities light up one after the other in chronological order: participants
-//   travel to the city (sparks along arcs), the city stays lit and a gold route joins it to
-//   the previous edition. The next edition pulses with a dashed ring. Then everything restarts.
+//   leave from different countries (their node pulses and glows), travel to the city as a
+//   spark with a fading trail, and each arrival makes the city ring and glow brighter. The
+//   city stays lit and a gold route joins it to the previous edition. The next edition pulses
+//   with a dashed ring. Then everything restarts.
+// - When the hero leaves the screen the animation pauses and later resumes where it stopped.
 // - Hovering a city shows its name; clicking it opens the workshop page.
 // Purely decorative (aria-hidden); with reduced motion a single complete frame is drawn.
 import { europeMap } from '../lib/europe';
@@ -33,13 +36,15 @@ const payload = {
 <script>
   type City = { id: string; city: string; year: number; upcoming: boolean; x: number; y: number; href: string };
   type Link = { a: number; b: number; t0: number; dur: number; bend: number };
-  type Trip = { from: number; city: number; t0: number; dur: number; bend: number };
+  type Trip = { from: number; city: number; t0: number; dur: number; bend: number; arrived: boolean };
 
   const VW = 1000;
   const VH = 820;
-  const PHASE = 4.4; // seconds each workshop city stays in the spotlight
+  const PHASE = 4.6; // seconds each workshop city stays in the spotlight
   const HOLD = 4.0; // pause with everything lit before restarting
   const FADE = 1.4;
+  const TRAIL = 0.32; // length of the trail behind a travelling spark (fraction of the arc)
+  const LAND = 0.45; // seconds for the trail to slide into the city after arrival
   const CYAN = '42,252,255';
   const BLUE = '150,195,255';
   const GOLD = '255,210,122';
@@ -56,16 +61,17 @@ const payload = {
     const hubs = data.hubs;
     const cities = data.cities;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
-    // Candidate partners for each researcher: near ones (same region) and a few far ones.
-    const near: number[][] = people.map((p, i) => {
-      const d = people
-        .map((q, j) => ({ j, d: Math.hypot(p.x - q.x, p.y - q.y) }))
-        .filter((o) => o.j !== i && o.d > 12 && o.d < 210)
-        .sort((u, v) => u.d - v.d)
-        .slice(0, 10)
-        .map((o) => o.j);
-      return d.length ? d : [(i + 1) % people.length];
+    // Partners for each researcher: the ten nearest ones (same region), and a few farther
+    // ones (other countries, but never across the whole map).
+    const near: number[][] = [];
+    const far: number[][] = [];
+    people.forEach((p, i) => {
+      const all = people.map((q, j) => ({ j, d: dist(p, q) })).filter((o) => o.j !== i && o.d > 12);
+      const n = all.filter((o) => o.d < 210).sort((u, v) => u.d - v.d).slice(0, 10).map((o) => o.j);
+      near.push(n.length ? n : [(i + 1) % people.length]);
+      far.push(all.filter((o) => o.d >= 210 && o.d < 420).map((o) => o.j));
     });
 
     let W = 0, H = 0, dpr = 1, s = 1, ox = 0, oy = 0;
@@ -83,6 +89,7 @@ const payload = {
     };
     const X = (x: number) => ox + x * s;
     const Y = (y: number) => oy + y * s;
+    const R = (r: number, min = 0.75) => r * Math.max(s, min);
 
     let seed = 7;
     const rand = () => {
@@ -93,7 +100,10 @@ const payload = {
 
     const links: Link[] = [];
     const trips: Trip[] = [];
-    const maxLinks = () => (W < 600 ? 16 : 30);
+    const hits: number[] = cities.map(() => -99); // time of the last arrival in each city
+    const arrivals: number[] = cities.map(() => 0); // arrivals in the current spotlight
+    const maxLinks = () => (W < 600 ? 14 : 26);
+    const tripsPerCity = () => (W < 600 ? 9 : 16);
     const cycle = cities.length * PHASE + HOLD + FADE;
 
     function curve(x1: number, y1: number, x2: number, y2: number, bend: number) {
@@ -107,7 +117,8 @@ const payload = {
     }
     // Draws the part of a quadratic curve between t=a and t=b.
     function partial(x1: number, y1: number, cx: number, cy: number, x2: number, y2: number, a: number, b: number) {
-      const steps = 18;
+      if (b <= a) return;
+      const steps = Math.max(4, Math.ceil(22 * (b - a)));
       ctx!.beginPath();
       for (let k = 0; k <= steps; k++) {
         const t = a + (b - a) * (k / steps);
@@ -118,25 +129,36 @@ const payload = {
       ctx!.stroke();
     }
     const env = (t: number, a = 0.18, b = 0.3) => (t < a ? t / a : t > 1 - b ? Math.max(0, (1 - t) / b) : 1);
-
-    function spawnLink(now: number) {
-      const a = Math.floor(rand() * people.length);
-      const far = rand() < 0.22;
-      let b = far ? Math.floor(rand() * people.length) : pick(near[a]);
-      if (b === a) b = (a + 7) % people.length;
-      links.push({ a, b, t0: now, dur: 3.2 + rand() * 3.2, bend: (rand() - 0.5) * 0.5 });
+    function glowDot(x: number, y: number, r: number, rgb: string, a: number) {
+      const g = ctx!.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb},${a})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx!.fillStyle = g;
+      ctx!.beginPath(); ctx!.arc(x, y, r, 0, Math.PI * 2); ctx!.fill();
     }
+
+    function spawnLink(t0: number) {
+      const a = Math.floor(rand() * people.length);
+      const b = rand() < 0.12 && far[a].length ? pick(far[a]) : pick(near[a]);
+      links.push({ a, b, t0, dur: 3.4 + rand() * 3, bend: (rand() - 0.5) * 0.45 });
+    }
+    // Participants leave from different countries, neither next door nor at the other end of the map.
     function spawnTrips(k: number, now: number) {
       const c = cities[k];
-      const n = W < 600 ? 8 : 15;
-      for (let i = 0; i < n; i++) {
-        let from = Math.floor(rand() * people.length);
-        // Prefer people who are not right next to the city.
-        for (let tries = 0; tries < 5 && Math.hypot(people[from].x - c.x, people[from].y - c.y) < 90; tries++) {
-          from = Math.floor(rand() * people.length);
-        }
-        trips.push({ from, city: k, t0: now + rand() * 2.2, dur: 1.5 + rand() * 0.8, bend: (rand() < 0.5 ? -1 : 1) * (0.12 + rand() * 0.18) });
+      const usedCountry = new Set<number>();
+      const pool = people.map((p, i) => ({ i, d: dist(p, c), c: p.c })).filter((o) => o.d > 90 && o.d < 640);
+      for (let n = 0; n < tripsPerCity() && pool.length; n++) {
+        let o = pick(pool);
+        for (let tries = 0; tries < 8 && usedCountry.has(o.c); tries++) o = pick(pool);
+        usedCountry.add(o.c);
+        trips.push({
+          from: o.i, city: k, arrived: false,
+          t0: now + 0.15 + (n / tripsPerCity()) * 2.0 + rand() * 0.3,
+          dur: 1.1 + o.d / 520 + rand() * 0.3,
+          bend: (rand() < 0.5 ? -1 : 1) * (0.1 + rand() * 0.14),
+        });
       }
+      arrivals[k] = 0;
     }
 
     let hover = -1;
@@ -158,7 +180,7 @@ const payload = {
       const w = ctx!.measureText(text).width;
       const x = X(c.x) + 12;
       const y = Y(c.y) - 10;
-      ctx!.fillStyle = `rgba(4,14,36,${0.65 * alpha})`;
+      ctx!.fillStyle = `rgba(4,14,36,${0.7 * alpha})`;
       ctx!.beginPath();
       ctx!.roundRect(x - 6, y - size + 1, w + 12, size + 7, 6);
       ctx!.fill();
@@ -176,92 +198,115 @@ const payload = {
 
       // Member-country hubs.
       for (const [x, y] of hubs) {
-        ctx!.fillStyle = `rgba(${BLUE},0.18)`;
-        ctx!.beginPath(); ctx!.arc(X(x), Y(y), 5.5 * Math.max(s, 0.6), 0, Math.PI * 2); ctx!.fill();
-        ctx!.fillStyle = `rgba(${BLUE},0.75)`;
-        ctx!.beginPath(); ctx!.arc(X(x), Y(y), 1.6 * Math.max(s, 0.7), 0, Math.PI * 2); ctx!.fill();
+        ctx!.fillStyle = `rgba(${BLUE},0.16)`;
+        ctx!.beginPath(); ctx!.arc(X(x), Y(y), R(5.5, 0.6), 0, Math.PI * 2); ctx!.fill();
+        ctx!.fillStyle = `rgba(${BLUE},0.7)`;
+        ctx!.beginPath(); ctx!.arc(X(x), Y(y), R(1.6, 0.7), 0, Math.PI * 2); ctx!.fill();
       }
 
       // Links between young researchers.
-      const active = new Set<number>();
+      const lit = new Map<number, number>(); // researcher -> brightness 0..1
+      const light = (i: number, a: number) => lit.set(i, Math.max(lit.get(i) || 0, a));
+      ctx!.lineWidth = 1;
       for (let i = links.length - 1; i >= 0; i--) {
         const L = links[i];
         const u = still ? 0.55 : (now - L.t0) / L.dur;
         if (u >= 1) { links.splice(i, 1); continue; }
+        if (u < 0) continue;
         const A = people[L.a], B = people[L.b];
         const { cx, cy } = curve(A.x, A.y, B.x, B.y, L.bend);
         const al = env(u);
-        ctx!.strokeStyle = `rgba(${CYAN},${0.28 * al})`;
-        ctx!.lineWidth = 1;
-        partial(A.x, A.y, cx, cy, B.x, B.y, 0, Math.min(1, u / 0.35));
-        if (u < 0.6 && !still) {
-          const p = pointOn(A.x, A.y, cx, cy, B.x, B.y, Math.min(1, u / 0.35));
-          ctx!.fillStyle = `rgba(220,255,255,${0.9 * al})`;
-          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), 1.8, 0, Math.PI * 2); ctx!.fill();
+        const grow = Math.min(1, u / 0.35);
+        ctx!.strokeStyle = `rgba(${CYAN},${0.26 * al})`;
+        partial(A.x, A.y, cx, cy, B.x, B.y, 0, grow);
+        if (grow < 1 && !still) {
+          const p = pointOn(A.x, A.y, cx, cy, B.x, B.y, grow);
+          glowDot(X(p.x), Y(p.y), 5, CYAN, 0.6 * al);
         }
-        active.add(L.a); active.add(L.b);
-      }
-
-      // Young researchers.
-      const tw = now * 1.3;
-      for (let i = 0; i < people.length; i++) {
-        const p = people[i];
-        const on = active.has(i);
-        const a = on ? 0.95 : 0.35 + 0.2 * Math.sin(tw + p.ph);
-        const r = (on ? 2.3 : 1.4) * Math.max(s, 0.75);
-        if (on) {
-          ctx!.fillStyle = `rgba(${CYAN},0.18)`;
-          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), r * 3.2, 0, Math.PI * 2); ctx!.fill();
-        }
-        ctx!.fillStyle = `rgba(${CYAN},${a})`;
-        ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); ctx!.fill();
+        light(L.a, al);
+        if (grow >= 1 || still) light(L.b, al);
       }
 
       // Gold route through the editions so far.
-      ctx!.setLineDash([]);
       for (let k = 1; k <= phase; k++) {
         const a = cities[k - 1], b = cities[k];
         const grow = still ? 1 : Math.min(1, Math.max(0, (t - k * PHASE) / 1.2));
         if (grow <= 0) continue;
         const { cx, cy } = curve(a.x, a.y, b.x, b.y, 0.18);
-        ctx!.strokeStyle = `rgba(${GOLD},${0.55 * litAlpha})`;
+        ctx!.strokeStyle = `rgba(${GOLD},${0.5 * litAlpha})`;
         ctx!.lineWidth = 1.6;
-        if (b.upcoming) ctx!.setLineDash([5, 6]);
+        ctx!.setLineDash(b.upcoming ? [5, 6] : []);
         partial(a.x, a.y, cx, cy, b.x, b.y, 0, grow);
         ctx!.setLineDash([]);
       }
 
-      // Participants travelling to the city in the spotlight.
+      // Participants travelling to the city in the spotlight: the origin lights up and pulses,
+      // a spark with a fading trail follows the arc, the trail slides into the city on arrival.
       for (let i = trips.length - 1; i >= 0; i--) {
         const T = trips[i];
         const u = (now - T.t0) / T.dur;
         if (u < 0) continue;
-        if (u >= 1.35) { trips.splice(i, 1); continue; }
+        const after = (now - T.t0 - T.dur) / LAND; // 0..1 while landing
+        if (after >= 1) { trips.splice(i, 1); continue; }
         const A = people[T.from], C = cities[T.city];
         const { cx, cy } = curve(A.x, A.y, C.x, C.y, T.bend);
+        const rgb = C.upcoming ? GOLD : CYAN;
+        // Departure pulse.
+        if (u < 0.35) {
+          const w = u / 0.35;
+          ctx!.strokeStyle = `rgba(${rgb},${0.8 * (1 - w)})`;
+          ctx!.lineWidth = 1.4;
+          ctx!.beginPath(); ctx!.arc(X(A.x), Y(A.y), R(3 + w * 9), 0, Math.PI * 2); ctx!.stroke();
+        }
+        light(T.from, u < 1 ? 1 : Math.max(0, 1 - after));
         const head = Math.min(1, u);
-        const tail = Math.max(0, head - 0.35);
-        const al = u > 1 ? Math.max(0, 1 - (u - 1) / 0.35) : 1;
-        ctx!.strokeStyle = C.upcoming ? `rgba(${GOLD},${0.45 * al})` : `rgba(${CYAN},${0.5 * al})`;
-        ctx!.lineWidth = 1.3;
-        partial(A.x, A.y, cx, cy, C.x, C.y, tail, head);
+        const tail = u < 1 ? Math.max(0, head - TRAIL) : 1 - TRAIL * (1 - after);
+        const mid = Math.max(tail, head - TRAIL * 0.4);
+        ctx!.lineWidth = 1.1;
+        ctx!.strokeStyle = `rgba(${rgb},0.22)`;
+        partial(A.x, A.y, cx, cy, C.x, C.y, tail, mid);
+        ctx!.lineWidth = 1.8;
+        ctx!.strokeStyle = `rgba(${rgb},0.75)`;
+        partial(A.x, A.y, cx, cy, C.x, C.y, mid, head);
         if (u < 1) {
           const p = pointOn(A.x, A.y, cx, cy, C.x, C.y, head);
+          glowDot(X(p.x), Y(p.y), R(9), rgb, 0.55);
           ctx!.fillStyle = 'rgba(255,255,255,0.95)';
-          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), 2.1, 0, Math.PI * 2); ctx!.fill();
+          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), R(2.2), 0, Math.PI * 2); ctx!.fill();
+        } else if (!T.arrived) {
+          T.arrived = true;
+          hits[T.city] = now;
+          arrivals[T.city]++;
+        }
+      }
+
+      // Young researchers: a soft glow on the ones that are connecting or travelling.
+      const tw = now * 1.3;
+      for (let i = 0; i < people.length; i++) {
+        const p = people[i];
+        const on = lit.get(i) || 0;
+        const x = X(p.x), y = Y(p.y);
+        if (on > 0.05) glowDot(x, y, R(9), CYAN, 0.45 * on);
+        const a = 0.35 + 0.18 * Math.sin(tw + p.ph) + 0.55 * on;
+        ctx!.fillStyle = `rgba(${CYAN},${Math.min(1, a)})`;
+        ctx!.beginPath(); ctx!.arc(x, y, R(1.4 + 1.1 * on), 0, Math.PI * 2); ctx!.fill();
+        if (on > 0.6) {
+          ctx!.fillStyle = `rgba(255,255,255,${0.9 * on})`;
+          ctx!.beginPath(); ctx!.arc(x, y, R(0.8), 0, Math.PI * 2); ctx!.fill();
         }
       }
 
       // Workshop cities.
       for (let k = 0; k < cities.length; k++) {
         const c = cities[k];
-        const lit = still || k <= phase;
-        if (!lit) continue;
+        if (!still && k > phase) continue;
         const since = still ? 99 : t - k * PHASE;
-        const spot = !still && k === phase && since < PHASE && fading === 0;
+        const spot = !still && k === phase && fading === 0 && since < PHASE + (k === cities.length - 1 ? HOLD : 0);
         const cx = X(c.x), cy = Y(c.y);
-        const base = 4 * Math.max(s, 0.75);
+        const base = R(4);
         const a = litAlpha;
+        // Brighter as participants arrive.
+        const fill = spot ? Math.min(1, 0.35 + arrivals[k] / tripsPerCity()) : 0.45;
         if (c.upcoming) {
           const pulse = 0.5 + 0.5 * Math.sin(now * 3);
           ctx!.strokeStyle = `rgba(${GOLD},${(0.5 + 0.5 * pulse) * a})`;
@@ -269,24 +314,20 @@ const payload = {
           ctx!.setLineDash([3, 4]);
           ctx!.beginPath(); ctx!.arc(cx, cy, base * (2.6 + pulse), 0, Math.PI * 2); ctx!.stroke();
           ctx!.setLineDash([]);
-        } else {
-          const glow = spot ? 1 : 0.45;
-          const g = ctx!.createRadialGradient(cx, cy, 0, cx, cy, base * 5);
-          g.addColorStop(0, `rgba(${GOLD},${0.55 * glow * a})`);
-          g.addColorStop(1, `rgba(${GOLD},0)`);
-          ctx!.fillStyle = g;
-          ctx!.beginPath(); ctx!.arc(cx, cy, base * 5, 0, Math.PI * 2); ctx!.fill();
-          if (spot) {
-            const w = (since % 1.6) / 1.6;
-            ctx!.strokeStyle = `rgba(${GOLD},${(1 - w) * 0.8})`;
-            ctx!.lineWidth = 1.5;
-            ctx!.beginPath(); ctx!.arc(cx, cy, base * (1.5 + w * 4), 0, Math.PI * 2); ctx!.stroke();
-          }
+        }
+        glowDot(cx, cy, base * (4 + 2.5 * fill), GOLD, 0.6 * fill * a);
+        // A ring for each arrival.
+        const h = now - hits[k];
+        if (h < 0.7 && !still) {
+          const w = h / 0.7;
+          ctx!.strokeStyle = `rgba(${GOLD},${0.85 * (1 - w) * a})`;
+          ctx!.lineWidth = 1.5;
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * (1.4 + w * 3.5), 0, Math.PI * 2); ctx!.stroke();
         }
         ctx!.fillStyle = `rgba(${GOLD},${a})`;
-        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.85, 0, Math.PI * 2); ctx!.fill();
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.9, 0, Math.PI * 2); ctx!.fill();
         ctx!.fillStyle = `rgba(255,255,255,${a})`;
-        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.35, 0, Math.PI * 2); ctx!.fill();
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.38, 0, Math.PI * 2); ctx!.fill();
         if (spot || k === hover) label(c, a * (spot ? Math.min(1, since / 0.4) : 1), true);
       }
       if (still) cities.forEach((c) => label(c, 0.85, false));
@@ -302,17 +343,26 @@ const payload = {
         : '';
     }
 
+    // When the animation is paused (hero out of view, other tab) the clock of the animation is
+    // paused too, so it resumes exactly where it stopped instead of jumping ahead.
+    function shift(dt: number) {
+      cycleStart += dt;
+      for (const L of links) L.t0 += dt;
+      for (const T of trips) T.t0 += dt;
+      for (let k = 0; k < hits.length; k++) hits[k] += dt;
+    }
+
     let running = false;
     let raf = 0;
     const clock = () => performance.now() / 1000;
     function frame() {
       const now = clock();
+      if (lastNow && now - lastNow > 0.25) shift(now - lastNow - 1 / 60);
       lastNow = now;
-      const st = cityState(now);
-      if (st.t > cycle) {
+      if (cityState(now).t > cycle) {
+        // New round: the last arrivals finish on their own, the cities switch off.
         cycleStart = now;
         lastPhase = -1;
-        trips.length = 0;
       }
       const { phase } = cityState(now);
       if (phase !== lastPhase) {
@@ -320,7 +370,7 @@ const payload = {
         spawnTrips(phase, now);
         setNow(phase);
       }
-      while (links.length < maxLinks()) spawnLink(now - rand() * 1.5);
+      while (links.length < maxLinks()) spawnLink(now);
       draw(now);
       if (running) raf = requestAnimationFrame(frame);
     }
@@ -341,6 +391,8 @@ const payload = {
       if (nowEl) nowEl.textContent = cities.map((c) => `${c.city} ${c.year}`).join(' · ');
     } else {
       cycleStart = clock();
+      // Start with a network already alive, at different stages.
+      for (let i = 0; i < maxLinks(); i++) spawnLink(cycleStart - rand() * 3);
       start();
     }
 
@@ -369,6 +421,7 @@ const payload = {
         if (reduce) draw(0, true);
       }
     });
+    hero.addEventListener('pointerleave', () => { hover = -1; hero.style.cursor = ''; });
     hero.addEventListener('click', (ev) => {
       if (hover < 0 || (ev.target as HTMLElement).closest('a, button')) return;
       window.location.href = cities[hover].href;
