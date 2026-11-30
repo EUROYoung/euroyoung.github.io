@@ -14,6 +14,7 @@ import { board, site, url } from '../lib/data';
         <article class="person">
           <span class="ph"><img class="ph-in" src={url(m.photo!)} alt="" width="112" height="112" loading="lazy" /></span>
           <div class="person-name">{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</div>
+          {m.role && <div class="person-role">{m.role}</div>}
           <div class="person-aff">{m.affiliation}</div>
         </article>
       ))}

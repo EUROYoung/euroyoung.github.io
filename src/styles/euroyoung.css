@@ -616,6 +616,7 @@ main:has(> .hero-net) { padding-top: 0; }
 .person-name { font-weight: 600; font-size: 1.02rem; }
 .person-name a { color: inherit; text-decoration: none; }
 .person-name a:hover { color: var(--accent); }
+.person-role { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); margin-top: 0.2rem; }
 .person-aff { font-size: 0.86rem; color: var(--ink-3); margin-top: 0.25rem; line-height: 1.4; }
 .person-note { font-size: 0.82rem; color: var(--warm); margin-top: 0.4rem; }
 

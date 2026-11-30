@@ -22,6 +22,7 @@ export interface Person {
   bio?: string[];
   slides?: string;
   note?: string;
+  role?: string;
 }
 export interface Workshop {
   id: string;

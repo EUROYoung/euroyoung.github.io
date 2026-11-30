@@ -1,10 +1,13 @@
 # Board members, shown in this order. Photos live in public/assets/images/.
+# "role" is optional and appears as a small label under the name.
 members:
   - name: Marta Baldomero Naranjo
+    role: Coordinator
     affiliation: Universidad de Cádiz, Spain
     photo: /assets/images/MartaBaldomero.jpeg
     url: https://scholar.google.com/citations?hl=en&user=9659dl4AAAAJ
   - name: Andrea Mancuso
+    role: Coordinator
     affiliation: University of Naples Federico II, Italy
     photo: /assets/images/AndreaMancuso.jpeg
     url: https://andreamancuso.eu
