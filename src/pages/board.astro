@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { board, site, url } from '../lib/data';
+---
+<Base title="Board" description="The board of the EUROYoung Forum.">
+  <header class="page-head">
+    <p class="eyebrow">Board</p>
+    <h1>The people behind EUROYoung</h1>
+    <p>EUROYoung is run by a board of early-career researchers from across Europe. Write to us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </header>
+  <section class="section" style="margin-top:0" aria-label="Board members">
+    <div class="people">
+      {board.members.map((m) => (
+        <article class="person">
+          <span class="ph"><img class="ph-in" src={url(m.photo!)} alt="" width="112" height="112" loading="lazy" /></span>
+          <div class="person-name">{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}</div>
+          <div class="person-aff">{m.affiliation}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+  {board.founder && (
+    <section class="section" aria-labelledby="founder-h">
+      <div class="section-head"><h2 id="founder-h">Founder</h2></div>
+      <div class="people" style="max-width:15rem">
+        <article class="person">
+          <span class="ph"><img class="ph-in" src={url(board.founder.photo!)} alt="" width="112" height="112" loading="lazy" /></span>
+          <div class="person-name"><a href={board.founder.url} rel="noopener">{board.founder.name}</a></div>
+          <div class="person-aff">{board.founder.affiliation}</div>
+          {board.founder.note && <div class="person-note">{board.founder.note}</div>}
+        </article>
+      </div>
+    </section>
+  )}
+</Base>

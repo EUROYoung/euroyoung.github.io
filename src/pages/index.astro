@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroNetwork from '../components/HeroNetwork.astro';
+import WorkshopCard from '../components/WorkshopCard.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import NewsList from '../components/NewsList.astro';
+import Video from '../components/Video.astro';
+import Gallery from '../components/Gallery.astro';
+import Icon from '../components/Icon.astro';
+import { site, url, stats, workshops, nextWorkshop, activities, news, countries, galleryPhotos, formatRange, formatDate } from '../lib/data';
+
+const nextActivity = activities.find((a) => a.upcoming);
+const recentActivities = activities.slice(0, 3);
+const shown = [...workshops].reverse();
+const photos = galleryPhotos('WS_2025').map((src) => ({ src, alt: 'EUROYoung Workshop 2025 in Naples' }));
+const memberCount = countries.length;
+const monthOf = (d: string) => formatDate(d).split(' ')[1];
+
+const siteUrl = Astro.site?.toString();
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'EUROYoung',
+  alternateName: 'EUROYoung Forum',
+  url: siteUrl,
+  logo: siteUrl ? new URL('/assets/images/EYLogo_v2.png', siteUrl).toString() : undefined,
+  description: site.description,
+  email: site.email,
+  parentOrganization: { '@type': 'Organization', name: 'EURO, the Association of European Operational Research Societies', url: site.euro_url },
+  sameAs: Object.values(site.links),
+};
+---
+<Base jsonld={jsonld}>
+  <section class="hero-net" slot="hero" aria-labelledby="hero-title">
+    <HeroNetwork />
+    <div class="wrap">
+      <div class="hero-net-text">
+        <p class="hero-eyebrow">A Forum of EURO · {memberCount} member societies</p>
+        <h1 id="hero-title">Where young OR researchers <em>meet, learn and grow</em></h1>
+        <p class="hero-net-lead">
+          EUROYoung brings together PhD students, postdocs and young practitioners in Operational Research
+          across Europe: workshops and PhD schools, panels at the EURO conferences, career opportunities,
+          and a network that lasts well beyond each event.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={site.join_form} rel="noopener">Join EUROYoung <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href={url('workshops/')}>Our workshops</a>
+        </div>
+        <p class="net-now" aria-hidden="true"></p>
+      </div>
+    </div>
+    <p class="net-caption" aria-hidden="true">
+      <span class="k"><span class="dot"></span>young researchers in EURO countries</span>
+      <span class="k"><span class="ring"></span>workshop cities · hover or click</span>
+    </p>
+  </section>
+
+  <div class="stats-band">
+    <div class="stats">
+      {stats.map((st) => (
+        <div class="stat">
+          <span class="stat-value"><span data-count={st.value}>{st.value}</span>{st.suffix && <small>{st.suffix}</small>}</span>
+          <span class="stat-label">{st.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {(nextWorkshop || nextActivity) && (
+    <section class="section" aria-labelledby="next-h">
+      <div class="section-head"><h2 id="next-h">Coming up</h2></div>
+      <div class="next-grid">
+        {nextWorkshop && (
+          <a class="next-card" href={url(`workshops/${nextWorkshop.id}/`)}>
+            <span class="date-chip"><small>{nextWorkshop.when?.split(' ')[0] || 'Next'}</small><strong>{nextWorkshop.start.slice(0, 4)}</strong></span>
+            <span>
+              <span class="kicker">Next workshop</span>
+              <h3>{nextWorkshop.title} · {nextWorkshop.city}, {nextWorkshop.country}</h3>
+              <p>{nextWorkshop.summary}</p>
+            </span>
+          </a>
+        )}
+        {nextActivity && (
+          <a class="next-card" href={url(`activities/#${nextActivity.id}`)}>
+            <span class="date-chip"><small>{monthOf(nextActivity.start)}</small><strong>{nextActivity.start.slice(0, 4)}</strong></span>
+            <span>
+              <span class="kicker">{nextActivity.kind} · {nextActivity.event.split(' · ')[0]}</span>
+              <h3>{nextActivity.title}</h3>
+              <p>{nextActivity.place}, {formatRange(nextActivity.start, nextActivity.end)}.</p>
+            </span>
+          </a>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="ws-h">
+    <div class="section-head">
+      <h2 id="ws-h">Workshops &amp; PhD schools</h2>
+      <a class="more" href={url('workshops/')}>All editions →</a>
+    </div>
+    <p class="lead" style="margin-top:-.25rem">
+      Our main events: a few days in one room, with contributed talks by young researchers, plenary lectures
+      by leading experts, a career panel and a social programme. Affordable, and built for networking.
+    </p>
+    <div class="ws-grid" style="margin-top:1.2rem">
+      {shown.map((w) => <WorkshopCard w={w} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="act-h">
+    <div class="section-head">
+      <h2 id="act-h">Activities</h2>
+      <a class="more" href={url('activities/')}>All activities →</a>
+    </div>
+    <p class="lead" style="margin-top:-.25rem">Panels on careers, communication and research life, at our workshops and at the EURO conferences.</p>
+    <div class="act-cards" style="margin-top:1.2rem">
+      {recentActivities.map((a) => <ActivityCard a={a} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hl-h">
+    <div class="section-head"><h2 id="hl-h">Highlights</h2></div>
+    <div class="grid-2">
+      <Video id="tkyZAbAZtEA" title="5th EUROYoung Workshop · Naples 2025" />
+      <Video id="t2--hX3yhmE" title="1st EUROYoung (Mini) PhD School · Barcelona 2024" />
+    </div>
+    <h3 style="margin-top:2rem">Naples 2025 in pictures</h3>
+    <Gallery photos={photos} show={10} />
+  </section>
+
+  <section class="section" aria-labelledby="news-h">
+    <div class="section-head">
+      <h2 id="news-h">News</h2>
+      <a class="more" href={url('news/')}>All news →</a>
+    </div>
+    <NewsList items={news.slice(0, 4)} />
+  </section>
+
+  <section class="join-band" aria-labelledby="join-h">
+    <div>
+      <h2 id="join-h">Young to OR? Join the forum.</h2>
+      <p>Membership is free and open to members of the EURO national societies, especially researchers up to 35 years old and anyone who is “young to OR”. You will hear first about workshops, schools and positions.</p>
+    </div>
+    <a class="btn btn-primary" href={site.join_form} rel="noopener">Join EUROYoung <Icon name="arrow" /></a>
+  </section>
+</Base>

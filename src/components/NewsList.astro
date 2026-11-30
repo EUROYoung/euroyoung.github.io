@@ -1,0 +1,29 @@
+---
+import { url, inlineMd, formatDate, isExternal, type NewsItem } from '../lib/data';
+interface Props {
+  items: NewsItem[];
+  years?: boolean;
+}
+const { items, years = false } = Astro.props;
+let lastYear = '';
+---
+<ul class="news">
+  {items.map((n) => {
+    const y = n.date.slice(0, 4);
+    const mark = years && y !== lastYear;
+    lastYear = y;
+    const href = n.link ? url(n.link) : undefined;
+    return (
+      <>
+        {mark && <li class="year-mark" aria-hidden="true">{y}</li>}
+        <li>
+          <time datetime={n.date}>{formatDate(n.date, true)}</time>
+          <div>
+            <h3>{href ? <a href={href} rel={isExternal(n.link) ? 'noopener' : undefined}>{n.title}</a> : n.title}</h3>
+            <p set:html={inlineMd(n.text)} />
+          </div>
+        </li>
+      </>
+    );
+  })}
+</ul>

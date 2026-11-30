@@ -1,0 +1,57 @@
+---
+// Plenary speakers of a workshop, in the same format everywhere: photo, name, affiliation,
+// talk title, and buttons that open the abstract and the bio in a dialog.
+import Face from './Face.astro';
+import Icon from './Icon.astro';
+import { url, isExternal, type Person } from '../lib/data';
+interface Props {
+  people: Person[];
+  id: string;
+  compact?: boolean;
+}
+const { people, id, compact = false } = Astro.props;
+const did = (i: number) => `pl-${id}-${i}`;
+---
+<div class:list={['plenaries', { compact }]}>
+  {people.map((p, i) => {
+    const hasMore = (p.abstract && p.abstract.length) || (p.bio && p.bio.length);
+    const link = p.website || p.url;
+    return (
+      <article class="plenary">
+        <Face name={p.name} photo={p.photo} />
+        <div>
+          <div class="plenary-name">{link ? <a href={link} rel="noopener">{p.name}</a> : p.name}</div>
+          {p.affiliation && <div class="plenary-aff">{p.affiliation}</div>}
+          {p.title && !compact && <div class="plenary-talk">“{p.title}”</div>}
+          {!compact && (hasMore || p.slides) && (
+            <div class="plenary-actions">
+              {hasMore && <button class="chip-btn" type="button" data-dialog={did(i)}>{p.abstract?.length ? 'Abstract & bio' : 'Bio'}</button>}
+              {p.slides && <a class="chip-btn" href={url(p.slides)}>Slides</a>}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</div>
+{!compact && people.map((p, i) => ((p.abstract && p.abstract.length) || (p.bio && p.bio.length)) && (
+  <dialog class="pdialog" id={did(i)} aria-labelledby={`${did(i)}-h`}>
+    <div class="pdialog-inner">
+      <div class="pdialog-head">
+        <Face name={p.name} photo={p.photo} />
+        <div>
+          <h2 id={`${did(i)}-h`}>{p.name}</h2>
+          {p.affiliation && <div class="plenary-aff">{p.affiliation}</div>}
+        </div>
+        <button class="close-x" type="button" data-close aria-label="Close"><Icon name="close" /></button>
+      </div>
+      {p.title && (<><h3>Talk</h3><p class="talk-title">{p.title}</p></>)}
+      {p.abstract?.map((a) => <p>{a}</p>)}
+      {p.bio && p.bio.length > 0 && (<><h3>About the speaker</h3>{p.bio.map((b) => <p>{b}</p>)}</>)}
+      <div class="pdialog-foot">
+        {(p.website || p.url) && <a class="btn btn-ghost" href={p.website || p.url} rel="noopener">Website <Icon name="external" /></a>}
+        {p.slides && <a class="btn btn-ghost" href={url(p.slides)}><Icon name="file" /> Slides (PDF)</a>}
+      </div>
+    </div>
+  </dialog>
+))}

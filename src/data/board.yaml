@@ -1,0 +1,28 @@
+# Board members, shown in this order. Photos live in public/assets/images/.
+members:
+  - name: Marta Baldomero Naranjo
+    affiliation: Universidad de Cádiz, Spain
+    photo: /assets/images/MartaBaldomero.jpeg
+    url: https://scholar.google.com/citations?hl=en&user=9659dl4AAAAJ
+  - name: Andrea Mancuso
+    affiliation: University of Naples Federico II, Italy
+    photo: /assets/images/AndreaMancuso.jpeg
+    url: https://andreamancuso.eu
+  - name: Yasmine Beck
+    affiliation: Eindhoven University of Technology, The Netherlands
+    photo: /assets/images/YasmineBeck.jpg
+    url: https://yasminebeck.github.io/
+  - name: Laura Davila Pena
+    affiliation: Universidade de Santiago de Compostela, Spain
+    photo: /assets/images/LauraDavilaPena.jpeg
+    url: https://scholar.google.com/citations?hl=en&user=0qATOf0AAAAJ
+  - name: Alan Osorio Mora
+    affiliation: RPTU Kaiserslautern-Landau, Germany
+    photo: /assets/images/Alan-Osorio-Mora.jpg
+    url: https://aoso-mora.github.io/
+founder:
+  name: Alberto Santini
+  affiliation: Universitat Pompeu Fabra, Spain
+  photo: /assets/images/albertosantini.webp
+  url: https://santini.in/
+  note: Founder of EUROYoung, which he led until 2024.

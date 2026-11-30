@@ -1,0 +1,56 @@
+---
+// One session organised by EUROYoung (panel at a workshop or at a EURO conference).
+import Face from './Face.astro';
+import Gallery from './Gallery.astro';
+import Icon from './Icon.astro';
+import { url, formatRange, galleryPhotos, workshopById, type Activity } from '../lib/data';
+interface Props {
+  a: Activity;
+}
+const { a } = Astro.props;
+const [y, m, d] = a.start.split('-');
+const ws = workshopById(a.workshop);
+const long = a.abstract.join(' ').length > 650;
+const photos = galleryPhotos(a.photos).map((src) => ({ src, alt: `EUROYoung at ${a.event}` }));
+---
+<article class="activity" id={a.id}>
+  <div class="activity-when">
+    <strong>{y}</strong>
+    {formatRange(a.start, a.end)}{a.time && <><br />{a.time}</>}
+  </div>
+  <div>
+    <div class="badge-row">
+      <span class="pill">{a.kind}</span>
+      {a.upcoming ? <span class="pill gold">Upcoming</span> : null}
+      <span class="pill warm">{a.event}</span>
+    </div>
+    <h3>{a.title}</h3>
+    <p class="activity-where">
+      <Icon name="pin" /> {a.place}
+      {ws && <> · <a href={url(`workshops/${ws.id}/`)}>{ws.title}</a></>}
+      {a.url && <> · <a href={a.url} rel="noopener">Conference website</a></>}
+    </p>
+    {a.partners && <p class="chairs">{a.partners}.</p>}
+    <div class:list={['activity-abstract', { clamp: long }]} id={`abs-${a.id}`}>
+      {a.abstract.map((p) => <p>{p}</p>)}
+    </div>
+    {long && <button class="more-btn" type="button" data-expand={`abs-${a.id}`}>Read more</button>}
+    {a.chairs && <p class="chairs">Chairs: {a.chairs.join(', ')}</p>}
+    {a.speakers && a.speakers.length > 0 ? (
+      <div class="panelists">
+        {a.speakers.map((p) => (
+          <div class="panelist">
+            <Face name={p.name} photo={p.photo} />
+            <div><div class="panelist-name">{p.name}</div>{p.affiliation && <div class="panelist-aff">{p.affiliation}</div>}</div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="tba"><span class="avatars"><span class="av">?</span><span class="av">?</span><span class="av">?</span></span>{a.speakers_note || 'Speakers to be announced.'}</div>
+    )}
+    {photos.length > 0 && <div style="margin-top:1.2rem"><Gallery photos={photos} show={4} /></div>}
+  </div>
+</article>
+<style>
+  .activity-where :global(svg) { width: 15px; height: 15px; display: inline; vertical-align: -2px; color: var(--warm); }
+</style>

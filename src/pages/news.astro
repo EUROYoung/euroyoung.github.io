@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import { news, url } from '../lib/data';
+---
+<Base title="News" description="News from the EUROYoung Forum.">
+  <header class="page-head">
+    <p class="eyebrow">News</p>
+    <h1>What's new at EUROYoung</h1>
+    <p>Announcements, workshops and activities. Follow them with the <a href={url('news/feed.xml')}>RSS feed</a>.</p>
+  </header>
+  <NewsList items={news} years />
+</Base>

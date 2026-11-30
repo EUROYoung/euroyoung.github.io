@@ -1,0 +1,30 @@
+# General information used across the site.
+name: EUROYoung
+long_name: EUROYoung Forum
+tagline: The EURO Forum for early-stage researchers in Operational Research
+description: >-
+  EUROYoung is the EURO Forum for early-stage researchers in Operational Research: workshops,
+  PhD schools, panels at the EURO conferences, career opportunities and a network of young OR
+  researchers across Europe.
+email: euroyoung@euro-online.org
+join_form: https://docs.google.com/forms/d/e/1FAIpQLSdfX8dBw0CrVnZg8kyRvNMzjN0hYId4LpmzkQluK_OkCWvm4g/viewform
+euro_url: https://www.euro-online.org/
+wisdom_url: https://www.euro-online.org/web/pages/1654/wisdom/
+member_societies_url: https://www.euro-online.org/web/pages/1457/current-member-societies
+links:
+  x: https://x.com/EUROYoungForum
+  bluesky: https://bsky.app/profile/euroyoung.bsky.social
+  github: https://github.com/EUROYoung
+# Key numbers on the home page. "auto" values are computed from the data files.
+stats:
+  - value: 90
+    suffix: '+'
+    label: Members
+  - value: 15
+    suffix: '+'
+    label: Countries
+  - value: auto:events
+    label: Workshops & schools
+  - value: 7
+    suffix: '+'
+    label: Years of activity

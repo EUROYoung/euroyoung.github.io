@@ -1,0 +1,19 @@
+---
+import Face from './Face.astro';
+import { url, formatRange, type Activity } from '../lib/data';
+interface Props {
+  a: Activity;
+}
+const { a } = Astro.props;
+---
+<a class="card act-card" href={url(`activities/#${a.id}`)}>
+  <div class="badge-row" style="display:flex;gap:.4rem;flex-wrap:wrap">
+    <span class="pill">{a.kind}</span>{a.upcoming && <span class="pill gold">Upcoming</span>}
+  </div>
+  <span class="ws-when">{formatRange(a.start, a.end)}</span>
+  <h3>{a.title}</h3>
+  <p class="activity-where">{a.event}</p>
+  {a.speakers && a.speakers.length > 0
+    ? <span class="avatars">{a.speakers.map((p) => <Face name={p.name} photo={p.photo} class="av" size={40} />)}</span>
+    : <span class="avatars"><span class="av">?</span><span class="av">?</span><span class="av">?</span></span>}
+</a>

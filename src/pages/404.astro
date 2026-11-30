@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data';
+---
+<Base title="Page not found">
+  <header class="page-head">
+    <p class="eyebrow">404</p>
+    <h1>This page took a detour</h1>
+    <p>The page you are looking for does not exist, or it moved with the new website. Try the <a href={url('workshops/')}>workshops</a>, the <a href={url('news/')}>news</a> or the <a href={url('')}>home page</a>.</p>
+  </header>
+</Base>

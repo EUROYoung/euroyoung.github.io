@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { opportunities, site, url, isExternal, type Opportunity } from '../lib/data';
+---
+<Base title="Opportunities" description="Positions, PhD schools, summer schools and courses for early-stage researchers in Operational Research, shared by EUROYoung.">
+  <header class="page-head">
+    <p class="eyebrow">Opportunities</p>
+    <h1>Positions, schools and courses</h1>
+    <p>PhD and postdoc positions, tenure-track and industry jobs, summer schools and courses for early-stage researchers in Operational Research.</p>
+  </header>
+
+  {opportunities.open.length > 0 ? (
+    <section class="section" style="margin-top:0" aria-labelledby="open-h">
+      <div class="section-head"><h2 id="open-h">Open now</h2></div>
+      <div class="opp-grid">
+        {opportunities.open.map((o) => (
+          <article class="card opp">
+            <span class="pill">{o.type}</span>
+            <h3>{o.title}</h3>
+            <span class="opp-where">{[o.where, o.when].filter(Boolean).join(' · ')}</span>
+            {o.summary && <p>{o.summary}</p>}
+            {o.deadline && <p><strong>Deadline:</strong> {o.deadline}</p>}
+            {o.url && <a class="more" href={url(o.url)} rel={isExternal(o.url) ? 'noopener' : undefined}>Details →</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <div class="callout">
+      <Icon name="info" />
+      <div>
+        <p><strong>There are no open calls at the moment.</strong></p>
+        <p>Do you have a position, a school or an event for young OR researchers? Send it to <a href={`mailto:${site.email}`}>{site.email}</a> and we will share it here and with our members.</p>
+      </div>
+    </div>
+  )}
+
+  {opportunities.past.map((g) => (
+    <details class="archive">
+      <summary>Past opportunities ({g.year})</summary>
+      <div class="opp-grid">
+        {g.items.map((o) => (
+          <article class="card opp">
+            <span class="pill">{o.type}</span>
+            <h3>{o.title}</h3>
+            <span class="opp-where">{[o.where, o.when].filter(Boolean).join(' · ')}</span>
+            {o.summary && <p>{o.summary}</p>}
+            {o.url && <a class="more" href={url(o.url)} rel={isExternal(o.url) ? 'noopener' : undefined}>Details →</a>}
+          </article>
+        ))}
+      </div>
+    </details>
+  ))}
+</Base>

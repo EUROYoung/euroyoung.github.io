@@ -1,0 +1,377 @@
+---
+// Animated network over Europe, behind the home hero.
+//
+// - The countries with a EURO member society are highlighted (map drawn at build time,
+//   see src/lib/europe.ts).
+// - Cyan points are young researchers. Links appear and fade between them: the network
+//   that the forum builds, mostly between neighbours, sometimes across Europe.
+// - The workshop cities light up one after the other in chronological order: participants
+//   travel to the city (sparks along arcs), the city stays lit and a gold route joins it to
+//   the previous edition. The next edition pulses with a dashed ring. Then everything restarts.
+// - Hovering a city shows its name; clicking it opens the workshop page.
+// Purely decorative (aria-hidden); with reduced motion a single complete frame is drawn.
+import { europeMap } from '../lib/europe';
+import { url } from '../lib/data';
+
+const map = europeMap();
+const payload = {
+  people: map.people.map((p) => [p.x, p.y, p.c]),
+  hubs: map.hubs.map((h) => [h.x, h.y]),
+  cities: map.cities.map((c) => ({ ...c, href: url(`workshops/${c.id}/`) })),
+};
+---
+<div class="net-stage" aria-hidden="true">
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} preserveAspectRatio="xMidYMid meet">
+    <g class="land">
+      {map.land.map((c) => <path d={c.d} class={c.member ? 'member' : undefined} />)}
+    </g>
+  </svg>
+  <canvas></canvas>
+  <script type="application/json" set:html={JSON.stringify(payload)} />
+</div>
+
+<script>
+  type City = { id: string; city: string; year: number; upcoming: boolean; x: number; y: number; href: string };
+  type Link = { a: number; b: number; t0: number; dur: number; bend: number };
+  type Trip = { from: number; city: number; t0: number; dur: number; bend: number };
+
+  const VW = 1000;
+  const VH = 820;
+  const PHASE = 4.4; // seconds each workshop city stays in the spotlight
+  const HOLD = 4.0; // pause with everything lit before restarting
+  const FADE = 1.4;
+  const CYAN = '42,252,255';
+  const BLUE = '150,195,255';
+  const GOLD = '255,210,122';
+
+  const stage = document.querySelector<HTMLElement>('.net-stage');
+  const canvas = stage?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+  const dataEl = stage?.querySelector('script[type="application/json"]');
+  const nowEl = document.querySelector<HTMLElement>('.net-now');
+
+  if (stage && canvas && ctx && dataEl) {
+    const data = JSON.parse(dataEl.textContent || '{}') as { people: number[][]; hubs: number[][]; cities: City[] };
+    const people = data.people.map(([x, y, c], i) => ({ x, y, c, ph: (i * 2.399) % (Math.PI * 2) }));
+    const hubs = data.hubs;
+    const cities = data.cities;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Candidate partners for each researcher: near ones (same region) and a few far ones.
+    const near: number[][] = people.map((p, i) => {
+      const d = people
+        .map((q, j) => ({ j, d: Math.hypot(p.x - q.x, p.y - q.y) }))
+        .filter((o) => o.j !== i && o.d > 12 && o.d < 210)
+        .sort((u, v) => u.d - v.d)
+        .slice(0, 10)
+        .map((o) => o.j);
+      return d.length ? d : [(i + 1) % people.length];
+    });
+
+    let W = 0, H = 0, dpr = 1, s = 1, ox = 0, oy = 0;
+    const resize = () => {
+      const r = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width;
+      H = r.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      // Same fit as the SVG (xMidYMid meet).
+      s = Math.min(W / VW, H / VH);
+      ox = (W - VW * s) / 2;
+      oy = (H - VH * s) / 2;
+    };
+    const X = (x: number) => ox + x * s;
+    const Y = (y: number) => oy + y * s;
+
+    let seed = 7;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    const pick = <T,>(arr: T[]) => arr[Math.floor(rand() * arr.length)];
+
+    const links: Link[] = [];
+    const trips: Trip[] = [];
+    const maxLinks = () => (W < 600 ? 16 : 30);
+    const cycle = cities.length * PHASE + HOLD + FADE;
+
+    function curve(x1: number, y1: number, x2: number, y2: number, bend: number) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const dx = x2 - x1, dy = y2 - y1;
+      return { cx: mx - dy * bend, cy: my + dx * bend };
+    }
+    function pointOn(x1: number, y1: number, cx: number, cy: number, x2: number, y2: number, t: number) {
+      const u = 1 - t;
+      return { x: u * u * x1 + 2 * u * t * cx + t * t * x2, y: u * u * y1 + 2 * u * t * cy + t * t * y2 };
+    }
+    // Draws the part of a quadratic curve between t=a and t=b.
+    function partial(x1: number, y1: number, cx: number, cy: number, x2: number, y2: number, a: number, b: number) {
+      const steps = 18;
+      ctx!.beginPath();
+      for (let k = 0; k <= steps; k++) {
+        const t = a + (b - a) * (k / steps);
+        const p = pointOn(x1, y1, cx, cy, x2, y2, t);
+        if (k === 0) ctx!.moveTo(X(p.x), Y(p.y));
+        else ctx!.lineTo(X(p.x), Y(p.y));
+      }
+      ctx!.stroke();
+    }
+    const env = (t: number, a = 0.18, b = 0.3) => (t < a ? t / a : t > 1 - b ? Math.max(0, (1 - t) / b) : 1);
+
+    function spawnLink(now: number) {
+      const a = Math.floor(rand() * people.length);
+      const far = rand() < 0.22;
+      let b = far ? Math.floor(rand() * people.length) : pick(near[a]);
+      if (b === a) b = (a + 7) % people.length;
+      links.push({ a, b, t0: now, dur: 3.2 + rand() * 3.2, bend: (rand() - 0.5) * 0.5 });
+    }
+    function spawnTrips(k: number, now: number) {
+      const c = cities[k];
+      const n = W < 600 ? 8 : 15;
+      for (let i = 0; i < n; i++) {
+        let from = Math.floor(rand() * people.length);
+        // Prefer people who are not right next to the city.
+        for (let tries = 0; tries < 5 && Math.hypot(people[from].x - c.x, people[from].y - c.y) < 90; tries++) {
+          from = Math.floor(rand() * people.length);
+        }
+        trips.push({ from, city: k, t0: now + rand() * 2.2, dur: 1.5 + rand() * 0.8, bend: (rand() < 0.5 ? -1 : 1) * (0.12 + rand() * 0.18) });
+      }
+    }
+
+    let hover = -1;
+    let lastPhase = -1;
+    let cycleStart = 0;
+    let lastNow = 0;
+
+    function cityState(now: number) {
+      const t = now - cycleStart;
+      const phase = Math.min(cities.length - 1, Math.floor(t / PHASE));
+      const fading = t > cities.length * PHASE + HOLD ? Math.min(1, (t - cities.length * PHASE - HOLD) / FADE) : 0;
+      return { t, phase, fading };
+    }
+
+    function label(c: City, alpha: number, strong: boolean) {
+      const size = Math.max(11, 13 * s * 1.15);
+      ctx!.font = `${strong ? 600 : 500} ${size}px "IBM Plex Sans", system-ui, sans-serif`;
+      const text = c.upcoming ? `Next · ${c.city} ${c.year}` : `${c.city} ${c.year}`;
+      const w = ctx!.measureText(text).width;
+      const x = X(c.x) + 12;
+      const y = Y(c.y) - 10;
+      ctx!.fillStyle = `rgba(4,14,36,${0.65 * alpha})`;
+      ctx!.beginPath();
+      ctx!.roundRect(x - 6, y - size + 1, w + 12, size + 7, 6);
+      ctx!.fill();
+      ctx!.fillStyle = c.upcoming ? `rgba(${GOLD},${alpha})` : `rgba(255,255,255,${alpha})`;
+      ctx!.fillText(text, x, y + 2);
+    }
+
+    function draw(now: number, still = false) {
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.clearRect(0, 0, W, H);
+      ctx!.lineCap = 'round';
+
+      const { t, phase, fading } = still ? { t: 1e9, phase: cities.length - 1, fading: 0 } : cityState(now);
+      const litAlpha = 1 - fading;
+
+      // Member-country hubs.
+      for (const [x, y] of hubs) {
+        ctx!.fillStyle = `rgba(${BLUE},0.18)`;
+        ctx!.beginPath(); ctx!.arc(X(x), Y(y), 5.5 * Math.max(s, 0.6), 0, Math.PI * 2); ctx!.fill();
+        ctx!.fillStyle = `rgba(${BLUE},0.75)`;
+        ctx!.beginPath(); ctx!.arc(X(x), Y(y), 1.6 * Math.max(s, 0.7), 0, Math.PI * 2); ctx!.fill();
+      }
+
+      // Links between young researchers.
+      const active = new Set<number>();
+      for (let i = links.length - 1; i >= 0; i--) {
+        const L = links[i];
+        const u = still ? 0.55 : (now - L.t0) / L.dur;
+        if (u >= 1) { links.splice(i, 1); continue; }
+        const A = people[L.a], B = people[L.b];
+        const { cx, cy } = curve(A.x, A.y, B.x, B.y, L.bend);
+        const al = env(u);
+        ctx!.strokeStyle = `rgba(${CYAN},${0.28 * al})`;
+        ctx!.lineWidth = 1;
+        partial(A.x, A.y, cx, cy, B.x, B.y, 0, Math.min(1, u / 0.35));
+        if (u < 0.6 && !still) {
+          const p = pointOn(A.x, A.y, cx, cy, B.x, B.y, Math.min(1, u / 0.35));
+          ctx!.fillStyle = `rgba(220,255,255,${0.9 * al})`;
+          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), 1.8, 0, Math.PI * 2); ctx!.fill();
+        }
+        active.add(L.a); active.add(L.b);
+      }
+
+      // Young researchers.
+      const tw = now * 1.3;
+      for (let i = 0; i < people.length; i++) {
+        const p = people[i];
+        const on = active.has(i);
+        const a = on ? 0.95 : 0.35 + 0.2 * Math.sin(tw + p.ph);
+        const r = (on ? 2.3 : 1.4) * Math.max(s, 0.75);
+        if (on) {
+          ctx!.fillStyle = `rgba(${CYAN},0.18)`;
+          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), r * 3.2, 0, Math.PI * 2); ctx!.fill();
+        }
+        ctx!.fillStyle = `rgba(${CYAN},${a})`;
+        ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); ctx!.fill();
+      }
+
+      // Gold route through the editions so far.
+      ctx!.setLineDash([]);
+      for (let k = 1; k <= phase; k++) {
+        const a = cities[k - 1], b = cities[k];
+        const grow = still ? 1 : Math.min(1, Math.max(0, (t - k * PHASE) / 1.2));
+        if (grow <= 0) continue;
+        const { cx, cy } = curve(a.x, a.y, b.x, b.y, 0.18);
+        ctx!.strokeStyle = `rgba(${GOLD},${0.55 * litAlpha})`;
+        ctx!.lineWidth = 1.6;
+        if (b.upcoming) ctx!.setLineDash([5, 6]);
+        partial(a.x, a.y, cx, cy, b.x, b.y, 0, grow);
+        ctx!.setLineDash([]);
+      }
+
+      // Participants travelling to the city in the spotlight.
+      for (let i = trips.length - 1; i >= 0; i--) {
+        const T = trips[i];
+        const u = (now - T.t0) / T.dur;
+        if (u < 0) continue;
+        if (u >= 1.35) { trips.splice(i, 1); continue; }
+        const A = people[T.from], C = cities[T.city];
+        const { cx, cy } = curve(A.x, A.y, C.x, C.y, T.bend);
+        const head = Math.min(1, u);
+        const tail = Math.max(0, head - 0.35);
+        const al = u > 1 ? Math.max(0, 1 - (u - 1) / 0.35) : 1;
+        ctx!.strokeStyle = C.upcoming ? `rgba(${GOLD},${0.45 * al})` : `rgba(${CYAN},${0.5 * al})`;
+        ctx!.lineWidth = 1.3;
+        partial(A.x, A.y, cx, cy, C.x, C.y, tail, head);
+        if (u < 1) {
+          const p = pointOn(A.x, A.y, cx, cy, C.x, C.y, head);
+          ctx!.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx!.beginPath(); ctx!.arc(X(p.x), Y(p.y), 2.1, 0, Math.PI * 2); ctx!.fill();
+        }
+      }
+
+      // Workshop cities.
+      for (let k = 0; k < cities.length; k++) {
+        const c = cities[k];
+        const lit = still || k <= phase;
+        if (!lit) continue;
+        const since = still ? 99 : t - k * PHASE;
+        const spot = !still && k === phase && since < PHASE && fading === 0;
+        const cx = X(c.x), cy = Y(c.y);
+        const base = 4 * Math.max(s, 0.75);
+        const a = litAlpha;
+        if (c.upcoming) {
+          const pulse = 0.5 + 0.5 * Math.sin(now * 3);
+          ctx!.strokeStyle = `rgba(${GOLD},${(0.5 + 0.5 * pulse) * a})`;
+          ctx!.lineWidth = 1.6;
+          ctx!.setLineDash([3, 4]);
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * (2.6 + pulse), 0, Math.PI * 2); ctx!.stroke();
+          ctx!.setLineDash([]);
+        } else {
+          const glow = spot ? 1 : 0.45;
+          const g = ctx!.createRadialGradient(cx, cy, 0, cx, cy, base * 5);
+          g.addColorStop(0, `rgba(${GOLD},${0.55 * glow * a})`);
+          g.addColorStop(1, `rgba(${GOLD},0)`);
+          ctx!.fillStyle = g;
+          ctx!.beginPath(); ctx!.arc(cx, cy, base * 5, 0, Math.PI * 2); ctx!.fill();
+          if (spot) {
+            const w = (since % 1.6) / 1.6;
+            ctx!.strokeStyle = `rgba(${GOLD},${(1 - w) * 0.8})`;
+            ctx!.lineWidth = 1.5;
+            ctx!.beginPath(); ctx!.arc(cx, cy, base * (1.5 + w * 4), 0, Math.PI * 2); ctx!.stroke();
+          }
+        }
+        ctx!.fillStyle = `rgba(${GOLD},${a})`;
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.85, 0, Math.PI * 2); ctx!.fill();
+        ctx!.fillStyle = `rgba(255,255,255,${a})`;
+        ctx!.beginPath(); ctx!.arc(cx, cy, base * 0.35, 0, Math.PI * 2); ctx!.fill();
+        if (spot || k === hover) label(c, a * (spot ? Math.min(1, since / 0.4) : 1), true);
+      }
+      if (still) cities.forEach((c) => label(c, 0.85, false));
+    }
+
+    function setNow(k: number) {
+      if (!nowEl) return;
+      const c = cities[k];
+      nowEl.textContent = c
+        ? c.upcoming
+          ? `Next workshop · ${c.city} ${c.year}`
+          : `Workshop ${k + 1} of ${cities.filter((x) => !x.upcoming).length} · ${c.city} ${c.year}`
+        : '';
+    }
+
+    let running = false;
+    let raf = 0;
+    const clock = () => performance.now() / 1000;
+    function frame() {
+      const now = clock();
+      lastNow = now;
+      const st = cityState(now);
+      if (st.t > cycle) {
+        cycleStart = now;
+        lastPhase = -1;
+        trips.length = 0;
+      }
+      const { phase } = cityState(now);
+      if (phase !== lastPhase) {
+        lastPhase = phase;
+        spawnTrips(phase, now);
+        setNow(phase);
+      }
+      while (links.length < maxLinks()) spawnLink(now - rand() * 1.5);
+      draw(now);
+      if (running) raf = requestAnimationFrame(frame);
+    }
+    const start = () => {
+      if (running || reduce) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+
+    resize();
+    if (reduce) {
+      for (let i = 0; i < maxLinks(); i++) spawnLink(0);
+      draw(0, true);
+      if (nowEl) nowEl.textContent = cities.map((c) => `${c.city} ${c.year}`).join(' · ');
+    } else {
+      cycleStart = clock();
+      start();
+    }
+
+    new ResizeObserver(() => {
+      resize();
+      if (reduce) draw(0, true);
+    }).observe(stage);
+
+    const io = new IntersectionObserver((e) => (e[0].isIntersecting && !document.hidden ? start() : stop()));
+    io.observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    // Hover and click on workshop cities.
+    const hero = stage.closest<HTMLElement>('.hero-net') || stage;
+    hero.addEventListener('pointermove', (ev) => {
+      const r = stage.getBoundingClientRect();
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      let best = -1, bd = 22;
+      cities.forEach((c, k) => {
+        const d = Math.hypot(X(c.x) - x, Y(c.y) - y);
+        if (d < bd) { bd = d; best = k; }
+      });
+      if (best !== hover) {
+        hover = best;
+        hero.style.cursor = best >= 0 ? 'pointer' : '';
+        if (reduce) draw(0, true);
+      }
+    });
+    hero.addEventListener('click', (ev) => {
+      if (hover < 0 || (ev.target as HTMLElement).closest('a, button')) return;
+      window.location.href = cities[hover].href;
+    });
+  }
+</script>
