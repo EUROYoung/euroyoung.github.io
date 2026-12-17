@@ -51,6 +51,14 @@ export interface Workshop {
   video?: string;
   photos?: string;
   legacy?: string;
+  plenaries_tba?: string;
+  // A date with `extended` and `extend_on` (ISO day) is shown struck through from that day on,
+  // with the extended date next to it (checked at build time and again in the browser).
+  key_dates?: { when: string; title: string; extended?: string; extend_on?: string; main?: boolean }[];
+  format?: { icon: string; title: string; text: string }[];
+  practical?: { icon: string; title: string; text: string }[];
+  contact?: string;
+  sponsor_contact?: string[];
 }
 export interface Activity {
   id: string;

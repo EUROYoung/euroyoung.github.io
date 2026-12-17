@@ -686,8 +686,94 @@
   country: Germany
   lat: 48.1374
   lon: 11.5755
-  start: '2027-10-01'
-  when: Autumn 2027
+  start: '2027-10-06'
+  end: '2027-10-08'
   upcoming: true
-  summary: 'Our next workshop will be in Munich in autumn 2027. Dates, speakers and the call for abstracts are coming
-    soon: join the forum to receive them first.'
+  venue: Technical University of Munich
+  summary: Three days at the Technical University of Munich, with talks by young researchers, plenary lectures,
+    an open panel and a social programme in the city.
+  facts:
+  - About 40 PhD students and young postdocs
+  - Single-track programme, with all talks in the same room
+  - Fee below 200 €, with accommodation and meals
+  plenaries_tba: Three plenary speakers, one every day, to be announced in spring 2027.
+  key_dates:
+  - when: 1 Mar
+    title: Call for abstracts opens
+  - when: 27 Mar
+    extended: 10 Apr
+    extend_on: '2027-03-25'
+    title: Abstract deadline
+  - when: 30 Apr
+    title: Notification of acceptance
+  - when: 1–31 May
+    title: Registration and payment
+  - when: 5 Oct
+    title: Arrival in Munich
+  - when: 6–8 Oct
+    title: EUROYoung Workshop
+    main: true
+  format:
+  - icon: users
+    title: Talks and Q&A
+    text: Every participant presents their work, followed by questions. All talks happen in the same room, so you never have to choose.
+  - icon: mic
+    title: Plenary talks
+    text: One every day, given by leading researchers in Operational Research.
+  - icon: handshake
+    title: Panel
+    text: The plenary speakers answer your questions on research and careers.
+  - icon: spark
+    title: Social programme
+    text: A walk through Munich and the social dinner in a traditional Bavarian beer hall.
+  practical:
+  - icon: building
+    title: Venue
+    text: Main campus of the Technical University of Munich, in the heart of the city.
+  - icon: cap
+    title: Fee
+    text: At most 200 €, covering accommodation in shared rooms, lunches, coffee breaks and the social dinner.
+  - icon: globe
+    title: Who can apply
+    text: PhD students and early-career researchers in Operational Research. Places are limited.
+  - icon: pin
+    title: Getting there
+    text: One train takes you from the airport to the city centre in about 40 minutes, and public transport in Munich is punctual and easy to use.
+  committees:
+  - name: 'Scientific committee: EUROYoung board'
+    members:
+    - name: Marta Baldomero-Naranjo
+      role: co-chair
+      affiliation: Universidad de Cádiz, Spain
+    - name: Yasmine Beck
+      affiliation: Eindhoven University of Technology, The Netherlands
+    - name: Laura Davila-Pena
+      affiliation: Universidade de Santiago de Compostela, Spain
+    - name: Andrea Mancuso
+      role: co-chair
+      affiliation: University of Naples Federico II, Italy
+    - name: Alan Osorio-Mora
+      affiliation: RPTU Kaiserslautern-Landau, Germany
+  - name: Organising committee
+    members:
+    - name: Jasone Ramírez-Ayerbe
+      url: https://jasoneramirez.github.io/
+      photo: /assets/images/munich27/jasone-ramirez-ayerbe.jpg
+      affiliation: Technical University of Munich, Germany
+    - name: Antonio Coppola
+      url: https://coppolabs.github.io/
+      photo: /assets/images/munich27/antonio-coppola.jpg
+      affiliation: Technical University of Munich, Germany
+  city_photos:
+  - src: /assets/images/munich27/tum-clock-tower.jpg
+    alt: The TUM clock tower on the main campus (Andreas Heddergott / TUM)
+  - src: /assets/images/munich27/bavaria.jpg
+    alt: The Bavaria statue and the Hall of Fame (Walter Pohl, Pixabay)
+  sponsor_contact:
+  - antonio.coppola@tum.de
+  sponsor_groups:
+  - name: Supported by
+    logos:
+    - src: /assets/images/EURO.png
+      alt: EURO
+      url: https://www.euro-online.org/

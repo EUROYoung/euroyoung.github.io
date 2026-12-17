@@ -31,3 +31,57 @@ const rest = photos.slice(show);
     </div>
   </details>
 )}
+
+<script>
+  // Lightbox: a click on a photo opens it in a card, with close, previous/next, arrow keys and swipe.
+  // It walks through all the photos of the same section (including the "View all" ones).
+  if (!document.querySelector('dialog.lightbox')) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.innerHTML =
+      '<figure><img alt="" /><figcaption></figcaption><span class="lb-count"></span></figure>' +
+      '<button class="lb-close" type="button" aria-label="Close">×</button>' +
+      '<button class="lb-prev" type="button" aria-label="Previous photo">‹</button>' +
+      '<button class="lb-next" type="button" aria-label="Next photo">›</button>';
+    document.body.appendChild(dlg);
+    const img = dlg.querySelector('img')!;
+    const cap = dlg.querySelector('figcaption')!;
+    const count = dlg.querySelector('.lb-count')!;
+    let items: HTMLAnchorElement[] = [];
+    let k = 0;
+    const show = (i: number) => {
+      k = (i + items.length) % items.length;
+      const a = items[k];
+      const im = a.querySelector('img');
+      img.src = a.href;
+      img.alt = im?.alt || '';
+      cap.textContent = im?.alt || '';
+      count.textContent = k + 1 + ' / ' + items.length;
+    };
+    document.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('.gallery a');
+      if (!a || ev.metaKey || ev.ctrlKey) return;
+      ev.preventDefault();
+      const scope = a.closest('section') || document;
+      items = Array.from(scope.querySelectorAll<HTMLAnchorElement>('.gallery a'));
+      show(items.indexOf(a));
+      dlg.showModal();
+    });
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(k - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(k + 1));
+    dlg.addEventListener('click', (ev) => {
+      if (ev.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') show(k - 1);
+      if (ev.key === 'ArrowRight') show(k + 1);
+    });
+    let x0 = 0;
+    dlg.addEventListener('touchstart', (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (ev) => {
+      const dx = ev.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(k + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>

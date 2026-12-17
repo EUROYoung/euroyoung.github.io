@@ -1,4 +1,8 @@
 # News, newest first. "text" accepts Markdown links: [label](url).
+- date: '2026-12-17'
+  title: 'Save the date: Munich, 6–8 October 2027'
+  text: The 7th EUROYoung Workshop will take place at the Technical University of Munich from 6 to 8 October 2027. The call for abstracts opens in March 2027.
+  link: /workshops/munich-2027/
 - date: '2026-11-30'
   title: 'Confirmed: our next workshop will be in Munich, in autumn 2027'
   text: The 7th EUROYoung Workshop will take place in Munich, Germany. More information is coming soon. See you in Munich!

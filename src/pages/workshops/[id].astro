@@ -7,6 +7,7 @@ import Gallery from '../../components/Gallery.astro';
 import Video from '../../components/Video.astro';
 import Face from '../../components/Face.astro';
 import Icon from '../../components/Icon.astro';
+import HeroNetwork from '../../components/HeroNetwork.astro';
 import { site, url, workshops, activities, workshopWhen, ordinal, galleryPhotos, inlineMd, formatRange, type Workshop } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -15,7 +16,7 @@ export function getStaticPaths() {
 
 const { id } = Astro.params;
 const w = workshops.find((x) => x.id === id) as Workshop & {
-  committees?: { name: string; members: { name: string; affiliation?: string; role?: string }[] }[];
+  committees?: { name: string; members: { name: string; affiliation?: string; role?: string; url?: string; photo?: string }[] }[];
   committees_note?: string;
   city_photos?: { src: string; alt?: string }[];
   sponsor_logos?: { src: string; alt: string; url?: string }[];
@@ -30,17 +31,22 @@ const Content = md[`../../content/workshops/${w.id}.md`]?.Content;
 const panel = activities.find((a) => a.workshop === w.id);
 const photos = galleryPhotos(w.photos).map((src) => ({ src, alt: `${w.title}, ${w.city}` }));
 const cityPhotos = w.city_photos || [];
+const onlyCity = cityPhotos.length > 0 && photos.length === 0 && !w.video;
 
 const toc = [
   w.facts?.length && { id: 'glance', label: 'At a glance' },
-  w.plenaries?.length && { id: 'plenaries', label: w.plenaries_label || 'Plenary speakers' },
+  (w.plenaries?.length || w.plenaries_tba) && { id: 'plenaries', label: w.plenaries_label || 'Plenary speakers' },
+  w.key_dates?.length && { id: 'dates', label: 'Key dates' },
+  w.format?.length && { id: 'format', label: 'The workshop' },
+  w.practical?.length && { id: 'practical', label: 'Venue & fee' },
   panel && { id: 'panel', label: 'Panel' },
   Content && { id: 'programme', label: 'Programme' },
   (w.committees?.length || w.organisers?.length) && { id: 'committees', label: w.committees ? 'Committees' : 'Organisers' },
-  (photos.length || cityPhotos.length || w.video) && { id: 'photos', label: 'Photos & video' },
+  (photos.length || cityPhotos.length || w.video) && { id: 'photos', label: onlyCity ? `Around ${w.city}` : 'Photos & video' },
   (w.sponsor_logos || w.sponsor_groups || w.sponsors) && { id: 'sponsors', label: 'Sponsors' },
 ].filter(Boolean) as { id: string; label: string }[];
 
+const today = new Date().toISOString().slice(0, 10);
 const kindLabel = w.kind === 'school' ? 'PhD School' : `${ordinal(w.number)} EUROYoung Workshop`;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -56,6 +62,31 @@ const jsonld = {
 };
 ---
 <Base title={`${w.title}${w.subtitle ? ' · ' + w.subtitle : ''} · ${w.city} ${w.start.slice(0, 4)}`} description={w.summary} image={w.image} jsonld={jsonld}>
+  {w.upcoming && !w.image ? (
+  <section class="hero-net ws-hero-net" slot="hero" aria-labelledby="ws-title">
+    <HeroNetwork focus={w.id} />
+    <div class="wrap">
+      <div class="hero-net-text">
+        <p class="crumbs"><a href={url('workshops/')}>Workshops</a> / {w.city} {w.start.slice(0, 4)}</p>
+        <p class="hero-eyebrow">Next · {w.title}</p>
+        <h1 id="ws-title">{w.city} <em>{w.start.slice(0, 4)}</em></h1>
+        <p class="hero-net-lead">{w.summary}</p>
+        <ul class="ws-facts">
+          <li><Icon name="calendar" />{workshopWhen(w)}</li>
+          <li><Icon name="pin" />{w.venue ? `${w.venue}` : `${w.city}, ${w.country}`}</li>
+        </ul>
+        <div class="btn-row" style="margin-top:1.6rem">
+          <a class="btn btn-primary" href={site.join_form} rel="noopener">Join EUROYoung <Icon name="arrow" /></a>
+          {w.key_dates?.length ? <a class="btn btn-ghost" href="#dates">Key dates</a> : null}
+        </div>
+      </div>
+    </div>
+    <p class="net-caption" aria-hidden="true">
+      <span class="k"><span class="dot"></span>young researchers</span>
+      <span class="k"><span class="ring"></span>{w.city}, {workshopWhen(w)}</span>
+    </p>
+  </section>
+  ) : (
   <section class:list={['ws-hero', { 'no-photo': !w.image }]} slot="hero">
     {w.image && <img src={url(w.image)} alt="" />}
     <div class="wrap">
@@ -71,13 +102,14 @@ const jsonld = {
     </div>
     {w.image_credit && <small class="photo-credit">{w.image_credit}</small>}
   </section>
+  )}
 
   <div class="ws-layout">
     <div class="ws-main">
-      {w.upcoming && (
+      {w.upcoming && w.image && (
         <section>
           <div class="upcoming-banner">
-            <p><strong>Save the date: {w.city}, {workshopWhen(w)}.</strong> Dates, venue, speakers and the call for abstracts will be announced soon. Members of the forum hear about them first.</p>
+            <p><strong>Save the date: {w.city}, {workshopWhen(w)}.</strong> {w.end ? 'Speakers and the call for abstracts will be announced soon.' : 'Dates, venue, speakers and the call for abstracts will be announced soon.'} Members of the forum hear about them first.</p>
             <a class="btn btn-primary" href={site.join_form} rel="noopener">Join EUROYoung <Icon name="arrow" /></a>
           </div>
         </section>
@@ -96,6 +128,56 @@ const jsonld = {
         <section id="plenaries">
           <h2>{w.plenaries_label || 'Plenary speakers'}</h2>
           <Plenaries people={w.plenaries} id={w.id} />
+        </section>
+      )}
+
+      {!w.plenaries?.length && w.plenaries_tba && (
+        <section id="plenaries">
+          <h2>{w.plenaries_label || 'Plenary speakers'}</h2>
+          <div class="tba"><span class="avatars"><span class="av">?</span><span class="av">?</span><span class="av">?</span></span>{w.plenaries_tba}</div>
+        </section>
+      )}
+
+      {w.key_dates && w.key_dates.length > 0 && (
+        <section id="dates">
+          <h2>Key dates</h2>
+          <ol class="timeline">
+            {w.key_dates.map((d) => (
+              <li class:list={['tl-item', { main: d.main, 'is-extended': d.extend_on && today >= d.extend_on }]} data-extend-on={d.extend_on}>
+                <span class="tl-dot" />
+                <span class="tl-when">
+                  <span class="tl-old">{d.when}</span>
+                  {d.extended && <span class="tl-new">{d.extended}</span>}
+                </span>
+                <span class="tl-title">{d.title}{d.extended && <span class="pill gold tl-pill">Extended</span>}</span>
+              </li>
+            ))}
+          </ol>
+          <script>
+            const today = new Date().toISOString().slice(0, 10);
+            document.querySelectorAll<HTMLElement>('.tl-item[data-extend-on]').forEach((el) => {
+              if (today >= (el.dataset.extendOn || '')) el.classList.add('is-extended');
+            });
+          </script>
+        </section>
+      )}
+
+      {w.format && w.format.length > 0 && (
+        <section id="format">
+          <h2>The workshop</h2>
+          <div class="aims aims-2">
+            {w.format.map((f) => <div class="aim"><span class="ic"><Icon name={f.icon} /></span><h3>{f.title}</h3><p set:html={inlineMd(f.text)} /></div>)}
+          </div>
+        </section>
+      )}
+
+      {w.practical && w.practical.length > 0 && (
+        <section id="practical">
+          <h2>Venue &amp; fee</h2>
+          <div class="aims aims-2">
+            {w.practical.map((f) => <div class="aim"><span class="ic"><Icon name={f.icon} /></span><h3>{f.title}</h3><p set:html={inlineMd(f.text)} /></div>)}
+          </div>
+          {w.contact && <div class="callout" style="margin-top:1rem"><Icon name="email" /><div><p><strong>Questions, or would you like to sponsor the workshop?</strong></p><p>Write to the local organisers at <a href={`mailto:${w.contact}`}>{w.contact}</a>.</p></div></div>}
         </section>
       )}
 
@@ -128,7 +210,7 @@ const jsonld = {
               <div>
                 <h3>{g.name}</h3>
                 <ul>
-                  {g.members.map((m) => <li>{m.name}{m.role && <em>{m.role}</em>}{m.affiliation && <span>{m.affiliation}</span>}</li>)}
+                  {g.members.map((m) => <li class:list={{ 'has-photo': m.photo }}>{m.photo && <Face name={m.name} photo={m.photo} class="cm-photo" size={44} />}{m.url ? <a href={m.url} rel="noopener">{m.name}</a> : m.name}{m.role && <em>{m.role}</em>}{m.affiliation && <span>{m.affiliation}</span>}</li>)}
                 </ul>
               </div>
             ))}
@@ -144,12 +226,12 @@ const jsonld = {
 
       {(photos.length > 0 || cityPhotos.length > 0 || w.video) && (
         <section id="photos">
-          <h2>Photos &amp; video</h2>
+          <h2>{onlyCity ? `Around ${w.city}` : 'Photos & video'}</h2>
           {w.video && <div style="margin-bottom:1.2rem;max-width:44rem"><Video id={w.video} title={`${w.title} · ${w.city} ${w.start.slice(0, 4)}`} /></div>}
           {photos.length > 0 && <Gallery photos={photos} show={9} />}
           {cityPhotos.length > 0 && (
             <>
-              <h3 style="margin-top:1.6rem">{w.kind === 'school' ? 'Social programme' : `Around ${w.city}`}</h3>
+              {!onlyCity && <h3 style="margin-top:1.6rem">{w.kind === 'school' ? 'Social programme' : `Around ${w.city}`}</h3>}
               <Gallery photos={cityPhotos} show={9} captions />
             </>
           )}
@@ -168,6 +250,16 @@ const jsonld = {
           {w.sponsor_logos && <div class="logos">{w.sponsor_logos.map((l) => <span class="logo"><img src={url(l.src)} alt={l.alt} loading="lazy" /></span>)}</div>}
           {!w.sponsor_logos && !w.sponsor_groups && w.sponsors && <ul class="sponsor-names">{w.sponsors.map((s) => <li>{s}</li>)}</ul>}
           {w.sponsor_logos && w.sponsors && <p class="muted" style="font-size:.88rem;margin-top:.8rem">{w.sponsors.join(' · ')}</p>}
+          {w.sponsor_contact && w.sponsor_contact.length > 0 && (
+            <div class="join-band sponsor-band">
+              <div>
+                <span class="kicker">Sponsors &amp; partners</span>
+                <h2>Meet the next generation of Operational Research.</h2>
+                <p>About 40 of Europe's most promising young researchers in OR, three days in Munich. Support the workshop and get visibility at the event and on our channels.</p>
+              </div>
+              <a class="btn btn-primary" href={`mailto:${w.sponsor_contact.join(',')}?subject=${encodeURIComponent(`Sponsoring the ${w.title} in ${w.city}`)}`}>Become a sponsor <Icon name="arrow" /></a>
+            </div>
+          )}
         </section>
       )}
 
