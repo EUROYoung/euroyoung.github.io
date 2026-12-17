@@ -689,6 +689,7 @@
   start: '2027-10-06'
   end: '2027-10-08'
   upcoming: true
+  cover: /assets/images/munich27/tum-clock-tower.jpg
   venue: Technical University of Munich
   summary: Three days at the Technical University of Munich, with talks by young researchers, plenary lectures,
     an open panel and a social programme in the city.

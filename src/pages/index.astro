@@ -77,7 +77,7 @@ const jsonld = {
       <div class="next-grid">
         {nextWorkshop && (
           <a class="next-card" href={url(`workshops/${nextWorkshop.id}/`)}>
-            <span class="date-chip"><small>{nextWorkshop.when?.split(' ')[0] || 'Next'}</small><strong>{nextWorkshop.start.slice(0, 4)}</strong></span>
+            <span class="date-chip"><small>{nextWorkshop.when?.split(' ')[0] || monthOf(nextWorkshop.start)}</small><strong>{nextWorkshop.start.slice(0, 4)}</strong></span>
             <span>
               <span class="kicker">Next workshop</span>
               <h3>{nextWorkshop.title} · {nextWorkshop.city}, {nextWorkshop.country}</h3>

@@ -7,10 +7,11 @@ interface Props {
   eager?: boolean;
 }
 const { w, eager = false } = Astro.props;
+const cover = w.image || w.cover;
 const label = w.upcoming ? 'Next' : w.kind === 'school' ? 'PhD School' : `${ordinal(w.number)} workshop`;
 ---
-<div class:list={['ws-cover', { 'no-photo': !w.image }]}>
-  {w.image ? <img src={url(w.image)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <NetMark size={120} />}
+<div class:list={['ws-cover', { 'no-photo': !cover }]}>
+  {cover ? <img src={url(cover)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <NetMark size={120} />}
   <span class="ws-num">{label}</span>
   <span class="ws-city"><small>{w.country}</small>{w.city}</span>
 </div>

@@ -40,6 +40,7 @@ export interface Workshop {
   upcoming?: boolean;
   venue?: string;
   image?: string;
+  cover?: string; // photo for the workshop cards only (the page keeps its animated hero)
   image_credit?: string;
   summary: string;
   facts?: string[];
